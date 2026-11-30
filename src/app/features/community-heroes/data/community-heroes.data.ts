@@ -10,12 +10,12 @@ export const COMMUNITY_JOURNALIST = {
 /** FICTIONAL DEMO CONTENT ONLY. Replace with verified, consented and approved stories before publication. */
 export const COMMUNITY_HEROES: CommunityHero[] = [
   {
-    slug: 'community-coach', name: 'Mapiwane (Demo)', role: 'Juventus Football Coach', category: 'Sports & Youth Development', location: 'Tshepisong',
+    slug: 'community-coach', name: 'Mapiwane', role: 'Juventus Football Coach', category: 'Sports & Youth Development', location: 'Tshepisong',
     shortIntro: 'A fictional example of a coach using football to help young people build confidence, discipline and ambition.',
     author: COMMUNITY_JOURNALIST,
     biography: 'This sample biography demonstrates where the journalist should introduce the coach, explain how their journey began and describe their work. Replace it with verified details approved by the interviewee.',
     contribution: 'Youth mentorship, grassroots football and positive activities for young people.', quote: 'The real victory is seeing a young person believe in what they can become.',
-    imageUrl: 'https://randomuser.me/api/portraits/men/32.jpg', imageAlt: 'Stock demonstration portrait for a fictional football coach', featured: true, publishedDate: '2026-11-01',
+    imageUrl: 'assets/images/about/thabang.jpg', imageAlt: 'Stock demonstration portrait for a fictional football coach', featured: true, publishedDate: '2026-11-01',
     interviewTitle: 'Beyond the whistle: Building confidence through football', interviewIntro: 'A fictional sample conversation about the motivation, challenges and lessons behind grassroots coaching.',
     interview: [
       { question: 'Tell us about yourself and how your coaching journey began.', answer: 'I started because I loved football and wanted young people to have a positive place to learn, grow and challenge themselves. What began as helping a few players developed into a commitment to mentorship through sport.' },
@@ -31,18 +31,72 @@ export const COMMUNITY_HEROES: CommunityHero[] = [
     ]
   },
   {
-    slug: 'education-champion', name: 'Nomsa Dlamini (Demo)', role: 'Education Mentor', category: 'Education & Mentorship', location: 'Tshepisong',
-    shortIntro: 'A fictional mentor helping learners recognise their strengths and explore education pathways.',
+    slug: 'jerome-ndabandaba',
+    name: 'Jerome Ndabandaba',
+    role: 'Former Community Safety Lead | GreenDoor Member',
+    category: 'Community & Civic',
+    location: 'Tshepisong',
+
+    shortIntro: 'A former Community Safety Lead who served Tshepisong with passion and dedication, contributing to community safety through his involvement with GreenDoor.',
+
     author: COMMUNITY_JOURNALIST,
-    biography: 'Use this space to introduce the mentor, explain their motivation and describe their verified work with learners.', contribution: 'Learner support, study guidance and mentorship.', quote: 'A learner needs someone who can remind them that their future is still being written.',
-    imageUrl: 'https://randomuser.me/api/portraits/women/44.jpg', imageAlt: 'Stock demonstration portrait for a fictional education mentor', publishedDate: '2026-10-24',
-    interviewTitle: 'Helping learners see possibilities beyond the classroom', interviewIntro: 'A sample conversation about mentorship, education access and encouraging young people to keep learning.',
+
+    biography: 'Jerome Ndabandaba is a former Community Safety Lead who was passionate about serving and supporting the Tshepisong community. He was also involved with GreenDoor, an initiative that supports the work of the police. In a community without a dedicated community police station, initiatives that encourage cooperation between residents and law enforcement play an important supporting role. This profile explores Jerome’s experiences, motivations and contribution to community safety.',
+
+    contribution: 'Community safety involvement, GreenDoor participation and support for cooperation between residents and the police.',
+
+    quote: 'A personal quote from Jerome will be added after the interview.',
+
+    imageUrl: 'assets/images/about/about-6.jpg',
+    imageAlt: 'Portrait of former Tshepisong Community Safety Lead Jerome Ndabandaba',
+
+    publishedDate: '2026-11-24',
+
+    interviewTitle: 'A Commitment to Community Safety: The Story of Jerome Ndabandaba',
+
+    interviewIntro: 'We speak to Jerome Ndabandaba about his journey in community safety, his involvement with GreenDoor and his vision for a safer Tshepisong.',
+
     interview: [
-      { question: 'What inspired you to become involved in learner support?', answer: 'I believe every learner deserves encouragement and access to information. Sometimes guidance about a study routine or an application can make a meaningful difference.' },
-      { question: 'What do learners need most from mentors?', answer: 'They need someone who listens without judgement, helps them set achievable goals and connects them with reliable information and support.' },
-      { question: 'What barriers can make education difficult for young people?', answer: 'Barriers may include limited resources, lack of guidance, competing responsibilities and uncertainty about available pathways.' },
-      { question: 'How can residents support education locally?', answer: 'They can encourage reading, create time for study, share verified opportunities and celebrate effort as well as results.' },
-      { question: 'What message would you give a learner who feels left behind?', answer: 'Your pace does not cancel your potential. Ask questions, seek support and take the next manageable step.' }
+      {
+        question: 'What inspired you to become involved in community safety, and how did your journey as a Community Safety Lead begin?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'What were your main responsibilities as the Community Safety Lead, and what did a typical day in that role look like?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'Could you explain what GreenDoor is, how it operates and how it supports the police and the wider community?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'What were some of the biggest safety challenges facing Tshepisong during your time in this role?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'Can you share a particular experience when you went the extra mile to help someone or protect the community?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'How important was cooperation between residents, GreenDoor members and the police in addressing community safety concerns?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'What difficulties did you encounter in this role, and what kept you motivated to continue serving?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'Looking back, what contribution or achievement during your time as Community Safety Lead makes you most proud?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'What message would you give young people who want to make a positive difference in their communities?',
+        answer: 'Interview response pending.'
+      },
+      {
+        question: 'What would you like to see improve in Tshepisong’s community safety structures, and what role should residents play?',
+        answer: 'Interview response pending.'
+      }
     ]
   },
   {

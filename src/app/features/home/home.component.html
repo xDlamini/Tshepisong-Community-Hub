@@ -1,4 +1,6 @@
-<!-- ══════════════════ HERO ══════════════════ -->
+<!-- ═══════════════════════════════════════════════
+     1. HERO — WELCOME TO TSHEPISONG
+═══════════════════════════════════════════════ -->
 <section class="hero" aria-label="Welcome to Tshepisong">
   <div class="hero-bg">
     <div class="hero-pattern" aria-hidden="true"></div>
@@ -6,27 +8,31 @@
   </div>
 
   <div class="hero-content">
-    <div class="hero-badge">Roodepoort · Johannesburg · South Africa</div>
+    <div class="hero-badge">
+      <span aria-hidden="true">📍</span>
+      Roodepoort · Johannesburg · South Africa
+    </div>
 
     <h1>
       Welcome to<br />
-      <em>Tshepisong</em> —<br />
-      Our Home, Our Pride.
+      <em>Tshepisong.</em><br />
+      Our Home. Our Pride.
     </h1>
 
     <p>
-      Discover schools, parks, local businesses, services and everything that
-      makes our community a great place to call home.
+      Discover what's happening around you, connect with local businesses,
+      explore opportunities and celebrate the people who make our community
+      special.
     </p>
 
     <div class="hero-btns">
       <a class="btn btn-primary" routerLink="/spotlight">
-        Explore Our Community
+        Discover Tshepisong →
       </a>
-      <a class="btn btn-outline" routerLink="/businesses"> Local Businesses </a>
+
+      <a class="btn btn-outline" routerLink="/contact"> Get Involved </a>
     </div>
 
-    <!-- Stats -->
     <div class="hero-stats">
       @for (stat of stats; track stat.label) {
         <div class="hero-stat">
@@ -36,25 +42,161 @@
       }
     </div>
   </div>
+
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <span></span>
+    Explore our community
+  </div>
 </section>
 
-<!-- ══════════════════ COMMUNITY HIGHLIGHTS ══════════════════ -->
-<section class="section-pad" aria-labelledby="highlights-title">
+<!-- ═══════════════════════════════════════════════
+     2. QUICK DISCOVERY — EXPLORE YOUR COMMUNITY
+═══════════════════════════════════════════════ -->
+<section
+  class="discovery-section section-pad"
+  aria-labelledby="discovery-title"
+>
+  <div class="container">
+    <div class="discovery-heading">
+      <div>
+        <span class="section-eyebrow">YOUR COMMUNITY, ONE PLACE</span>
+        <h2 id="discovery-title">What are you looking for?</h2>
+        <p>Everything you need to discover and connect with Tshepisong.</p>
+      </div>
+    </div>
+
+    <div class="discovery-grid">
+      <a class="discovery-card discovery-featured" routerLink="/spotlight">
+        <span class="discovery-icon">📍</span>
+        <div>
+          <h3>Explore Tshepisong</h3>
+          <p>Discover schools, parks, clinics and community spaces.</p>
+        </div>
+        <span class="discovery-arrow">→</span>
+      </a>
+
+      <a class="discovery-card" routerLink="/businesses">
+        <span class="discovery-icon">🏪</span>
+        <div>
+          <h3>Local Businesses</h3>
+          <p>Find and support businesses around you.</p>
+        </div>
+        <span class="discovery-arrow">→</span>
+      </a>
+
+      <a class="discovery-card" routerLink="/opportunities">
+        <span class="discovery-icon">🎓</span>
+        <div>
+          <h3>Opportunities</h3>
+          <p>Explore jobs, bursaries and learnerships.</p>
+        </div>
+        <span class="discovery-arrow">→</span>
+      </a>
+
+      <a class="discovery-card" routerLink="/community-heroes">
+        <span class="discovery-icon">🌟</span>
+        <div>
+          <h3>Community Heroes</h3>
+          <p>Meet the people making a positive difference.</p>
+        </div>
+        <span class="discovery-arrow">→</span>
+      </a>
+
+      <a class="discovery-card" routerLink="/contact">
+        <span class="discovery-icon">🤝</span>
+        <div>
+          <h3>Get Involved</h3>
+          <p>Share your skills, volunteer and contribute.</p>
+        </div>
+        <span class="discovery-arrow">→</span>
+      </a>
+
+      <a class="discovery-card" routerLink="/contact">
+        <span class="discovery-icon">📣</span>
+        <div>
+          <h3>Share Something</h3>
+          <p>Submit a community story, event or announcement.</p>
+        </div>
+        <span class="discovery-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     3. COMMUNITY NOTICE BOARD
+═══════════════════════════════════════════════ -->
+<section class="section-pad notices-section" aria-labelledby="notices-title">
+  <div class="container">
+    <div class="notices-heading">
+      <app-section-header
+        eyebrow="STAY CONNECTED"
+        title="What's Happening in Tshepisong?"
+        subtitle="Important updates, announcements and things happening in our community."
+      />
+
+      <span class="live-label">
+        <span class="live-dot"></span>
+        COMMUNITY UPDATES
+      </span>
+    </div>
+
+    <div class="notices-list">
+      @for (notice of notices(); track notice.id) {
+        <article class="notice-item">
+          <div
+            class="notice-date"
+            [attr.aria-label]="notice.monthShort + ' ' + notice.dayNum"
+          >
+            <span class="notice-month">{{ notice.monthShort }}</span>
+            <span class="notice-day">{{ notice.dayNum }}</span>
+          </div>
+
+          <div class="notice-body">
+            <h3 class="notice-title">{{ notice.title }}</h3>
+            <p class="notice-text">{{ notice.body }}</p>
+          </div>
+
+          <span class="notice-arrow" aria-hidden="true">→</span>
+        </article>
+      } @empty {
+        <div class="empty-notices">
+          <span>📢</span>
+          <h3>Nothing new just yet</h3>
+          <p>Check back soon for the latest community updates.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     4. COMMUNITY SPOTLIGHT
+═══════════════════════════════════════════════ -->
+<section
+  class="section-pad spotlight-section"
+  aria-labelledby="spotlight-title"
+>
   <div class="container">
     <app-section-header
-      eyebrow="Our Spaces"
-      title="What Makes Tshepisong Great"
-      subtitle="From the library to the soccer field — the spaces that bring us together."
+      eyebrow="DISCOVER OUR SPACES"
+      title="Get to Know Your Neighbourhood"
+      subtitle="From learning spaces to places where we play, connect and grow."
     />
 
     <div class="highlights-grid">
       @for (h of highlights; track h.name) {
         <a
           class="highlight-card"
-          [routerLink]="h.filter"
+          [routerLink]="['/spotlight']"
+          [queryParams]="{ cat: h.filter }"
           [style.background]="h.bg"
           [attr.aria-label]="'Explore ' + h.name"
         >
+          <span class="hc-emoji" aria-hidden="true">
+            {{ h.emoji }}
+          </span>
+
           <div class="hc-overlay" aria-hidden="true"></div>
 
           <div class="hc-body">
@@ -67,16 +209,65 @@
         </a>
       }
     </div>
+
+    <div class="section-footer">
+      <a class="btn btn-secondary" routerLink="/spotlight">
+        Explore All Community Spaces →
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- ══════════════════ FEATURED BUSINESSES ══════════════════ -->
+<!-- ═══════════════════════════════════════════════
+     5. OPPORTUNITIES — GROW WITH YOUR COMMUNITY
+═══════════════════════════════════════════════ -->
+<section
+  class="opportunities-section section-pad"
+  aria-labelledby="opportunities-title"
+>
+  <div class="container">
+    <div class="opportunities-card">
+      <div class="opportunities-content">
+        <span class="opportunities-eyebrow">
+          YOUR NEXT OPPORTUNITY STARTS HERE
+        </span>
+
+        <h2 id="opportunities-title">
+          Your Future Has a Place in <em>Tshepisong.</em>
+        </h2>
+
+        <p>
+          Looking for work, funding for your studies, practical experience or a
+          chance to give back? Discover opportunities that can help you take
+          your next step.
+        </p>
+
+        <a class="btn btn-primary" routerLink="/opportunities">
+          Explore Opportunities →
+        </a>
+      </div>
+
+      <div class="opportunities-visual" aria-hidden="true">
+        <div class="opportunity-orbit orbit-one"></div>
+        <div class="opportunity-orbit orbit-two"></div>
+        <div class="opportunity-symbol">🚀</div>
+        <span class="opportunity-tag tag-one">🎓 Education</span>
+        <span class="opportunity-tag tag-two">💼 Careers</span>
+        <span class="opportunity-tag tag-three">🤝 Volunteering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     6. FEATURED LOCAL BUSINESSES
+═══════════════════════════════════════════════ -->
 <section class="section-pad section-light" aria-labelledby="biz-title">
   <div class="container">
     <app-section-header
-      eyebrow="Shop Local"
-      title="Featured Local Businesses"
-      subtitle="These businesses are right here in your community. Find them, use them, support them."
+      eyebrow="SHOP LOCAL · SUPPORT LOCAL"
+      title="Discover Local Businesses"
+      subtitle="Behind every local business is a dream, a family and an ambition. Let's support the people building our community."
     />
 
     <div class="biz-grid">
@@ -87,28 +278,27 @@
 
     <div class="biz-footer">
       <a class="btn btn-secondary" routerLink="/businesses">
-        See All Businesses →
+        Discover More Local Businesses →
       </a>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════ COMMUNITY HEROES ══════════════════ -->
+<!-- ═══════════════════════════════════════════════
+     7. COMMUNITY HEROES
+═══════════════════════════════════════════════ -->
 <section class="heroes-feature" aria-labelledby="heroes-title">
   <div class="container">
     <div class="heroes-feature-card">
-      <!-- Featured Hero Image -->
       <div class="heroes-image">
         <img
           src="assets/images/community-heroes/featured-hero.jpg"
           alt="A featured member of the Tshepisong community"
           loading="lazy"
         />
-
         <span class="heroes-image-label"> Celebrating Our People </span>
       </div>
 
-      <!-- Featured Hero Content -->
       <div class="heroes-content">
         <span class="heroes-eyebrow">
           <span class="heroes-eyebrow-line"></span>
@@ -135,60 +325,82 @@
         </a>
       </div>
 
-      <!-- Decorative Background Text -->
       <div class="heroes-decoration" aria-hidden="true">PEOPLE</div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════ NOTICE BOARD ══════════════════ -->
-<section class="section-pad" aria-labelledby="notices-title">
+<!-- ═══════════════════════════════════════════════
+     8. GET INVOLVED — COMMUNITY PARTICIPATION
+═══════════════════════════════════════════════ -->
+<section
+  class="participation-section section-pad"
+  aria-labelledby="participation-title"
+>
   <div class="container">
-    <app-section-header
-      eyebrow="Stay Informed"
-      title="Community Notice Board"
-      subtitle="What's happening in Tshepisong right now."
-    />
+    <div class="participation-heading">
+      <span class="section-eyebrow">MORE THAN A WEBSITE</span>
 
-    <div class="notices-list">
-      @for (notice of notices(); track notice.id) {
-        <article class="notice-item">
-          <div
-            class="notice-date"
-            [attr.aria-label]="notice.monthShort + ' ' + notice.dayNum"
-          >
-            <span class="notice-month">{{ notice.monthShort }}</span>
-            <span class="notice-day">{{ notice.dayNum }}</span>
-          </div>
+      <h2 id="participation-title">Your Community Needs <em>You.</em></h2>
 
-          <div class="notice-body">
-            <h3 class="notice-title">{{ notice.title }}</h3>
-            <p class="notice-text">{{ notice.body }}</p>
-          </div>
-        </article>
-      }
+      <p>
+        Every resident has something valuable to contribute. Your time, ideas,
+        skills and stories can help make Tshepisong stronger.
+      </p>
+    </div>
+
+    <div class="participation-grid">
+      <a class="participation-card" routerLink="/contact">
+        <span class="participation-icon">🙌</span>
+        <h3>Volunteer</h3>
+        <p>Give your time and skills to meaningful community initiatives.</p>
+        <span class="participation-link">Get involved →</span>
+      </a>
+
+      <a class="participation-card" routerLink="/contact">
+        <span class="participation-icon">📸</span>
+        <h3>Share a Story</h3>
+        <p>Help us highlight positive developments and inspiring people.</p>
+        <span class="participation-link">Share with us →</span>
+      </a>
+
+      <a class="participation-card" routerLink="/contact">
+        <span class="participation-icon">🎨</span>
+        <h3>Showcase Your Talent</h3>
+        <p>Let the community discover your creativity and abilities.</p>
+        <span class="participation-link">Get featured →</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════ GET INVOLVED CTA ══════════════════ -->
+<!-- ═══════════════════════════════════════════════
+     9. FINAL COMMUNITY INVITATION
+═══════════════════════════════════════════════ -->
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="cta-inner">
-    <span class="sec-eyebrow sec-eyebrow-white">Be Part of This</span>
+    <span class="sec-eyebrow sec-eyebrow-white">
+      ONE COMMUNITY. MANY POSSIBILITIES.
+    </span>
 
-    <h2 id="cta-title">Tshepisong Is Built by Its People</h2>
+    <h2 id="cta-title">
+      This Is Our Home.<br />
+      Let's Build It Together.
+    </h2>
 
     <p>
-      Whether you run a business, have a story to share, or want your
-      organisation featured — this website belongs to all of us.
+      Whether you're a resident, entrepreneur, organisation or community
+      contributor, there's a place for you here.
     </p>
 
     <div class="cta-btns">
       <a class="btn btn-primary" routerLink="/contact">
-        List Your Business — Free
+        Become Part of the Hub
       </a>
 
-      <a class="btn btn-outline" routerLink="/contact"> Send Us a Message </a>
+      <a class="btn btn-outline" routerLink="/spotlight">
+        Explore Tshepisong
+      </a>
     </div>
   </div>
 </section>

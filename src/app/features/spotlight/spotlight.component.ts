@@ -21,12 +21,12 @@ export class SpotlightComponent {
   selectedPlace = signal<Place | null>(null);
 
   filterOptions: FilterOption[] = [
-    { value: 'all',     label: 'All Places' },
-    { value: 'park',    label: '🌳 Parks' },
-    { value: 'school',  label: '🏫 Schools & Crèches' },
-    { value: 'sports',  label: '⚽ Sports Grounds' },
+    { value: 'all', label: 'All Places' },
+    { value: 'park', label: '🌳 Parks' },
+    { value: 'school', label: '🏫 Schools & Crèches' },
+    { value: 'sports', label: '⚽ Sports Grounds' },
     { value: 'library', label: '📚 Library' },
-    { value: 'clinic',  label: '🏥 Clinics' },
+    { value: 'clinic', label: '🏥 Clinics' },
   ];
 
   filteredPlaces = computed(() => {
@@ -35,12 +35,15 @@ export class SpotlightComponent {
     return this.placesSvc.places().filter(p => p.category === f as PlaceCategory);
   });
 
+
   constructor() {
-    // Support ?cat=sports deep-link from Home
+    // Support category deep-links from the homepage.
+    // Reset to 'all' when no category is supplied.
     this.route.queryParams.subscribe(params => {
-      if (params['cat']) this.activeFilter.set(params['cat']);
+      this.activeFilter.set(params['cat'] || 'all');
     });
   }
+
 
   onFilterChange(value: string): void {
     this.activeFilter.set(value);
