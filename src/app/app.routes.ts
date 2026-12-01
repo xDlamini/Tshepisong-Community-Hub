@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 import { LeadersComponent } from './features/leaders/leaders.component';
 import { ServiceTrackerPageComponent } from './features/service-tracker/service-tracker-page/service-tracker-page.component';
@@ -27,6 +28,23 @@ export const routes: Routes = [
       import('./features/businesses/businesses.component').then(m => m.BusinessesComponent),
     title: 'Local Businesses | Tshepisong',
   },
+
+  // Local Creatives
+  {
+    path: 'local-creatives/:slug',
+    loadComponent: () =>
+      import('./features/local-creatives/pages/creative-profile/creative-profile.component')
+        .then(m => m.CreativeProfileComponent),
+    title: 'Creative Profile | Tshepisong Community Hub',
+  },
+  {
+    path: 'local-creatives',
+    loadComponent: () =>
+      import('./features/local-creatives/pages/creatives/creatives.component')
+        .then(m => m.CreativesComponent),
+    title: 'Local Creatives | Tshepisong Community Hub',
+  },
+
   {
     path: 'services',
     loadComponent: () =>
@@ -40,7 +58,8 @@ export const routes: Routes = [
     title: 'Get Involved | Tshepisong Community Hub',
   },
   {
-    path: 'leaders', component: LeadersComponent
+    path: 'leaders',
+    component: LeadersComponent
   },
   {
     path: 'careers',
@@ -66,7 +85,8 @@ export const routes: Routes = [
   },
 
   {
-    path: 'service-tracker', component: ServiceTrackerPageComponent
+    path: 'service-tracker',
+    component: ServiceTrackerPageComponent
   },
   {
     path: '**',

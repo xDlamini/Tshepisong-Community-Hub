@@ -1,0 +1,183 @@
+<main class="profile-page">
+  @if (creative(); as profile) {
+    <!-- PROFILE HERO -->
+    <section class="profile-hero">
+      <div class="hero-inner">
+        <a routerLink="/local-creatives" class="back-link">
+          <span>←</span> Back to Local Creatives
+        </a>
+
+        <div class="profile-hero-content">
+          <div class="profile-avatar">
+            <span>{{ profile.icon }}</span>
+          </div>
+
+          <div class="profile-introduction">
+            <div class="profile-labels">
+              <span class="category-label">
+                {{ profile.category }}
+              </span>
+
+              @if (profile.preview) {
+                <span class="preview-label">DEMO PROFILE</span>
+              }
+            </div>
+
+            <h1>{{ profile.name }}</h1>
+
+            <p class="profile-tagline">
+              {{ profile.tagline }}
+            </p>
+
+            <div class="profile-location">
+              <span>⌖</span>
+              {{ profile.location }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE CONTENT -->
+    <section class="profile-content">
+      <div class="profile-main">
+        <!-- ABOUT -->
+        <section class="content-section">
+          <span class="section-kicker">THE STORY</span>
+          <h2>About this creative</h2>
+
+          <p class="biography">
+            {{ profile.biography }}
+          </p>
+        </section>
+
+        <!-- SPECIALTIES -->
+        <section class="content-section">
+          <span class="section-kicker">AREAS OF CREATIVITY</span>
+          <h2>What they do</h2>
+
+          <div class="specialties-list">
+            @for (specialty of profile.specialties; track specialty) {
+              <span class="specialty-item">
+                <span>✦</span>
+                {{ specialty }}
+              </span>
+            }
+          </div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section class="content-section portfolio-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">A GLIMPSE OF THEIR WORK</span>
+              <h2>Creative portfolio</h2>
+            </div>
+
+            <span class="portfolio-count">
+              {{ profile.portfolio.length }} showcase items
+            </span>
+          </div>
+
+          <div class="portfolio-grid">
+            @for (item of profile.portfolio; track item.title) {
+              <article class="portfolio-card">
+                <div class="portfolio-visual">
+                  <span>{{ item.icon }}</span>
+                  <small>PORTFOLIO PREVIEW</small>
+                </div>
+
+                <div class="portfolio-details">
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.description }}</p>
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section class="content-section">
+          <span class="section-kicker">MILESTONES</span>
+          <h2>Achievements & recognition</h2>
+
+          <div class="achievement-list">
+            @for (achievement of profile.achievements; track achievement) {
+              <div class="achievement-item">
+                <span class="achievement-icon">✦</span>
+                <p>{{ achievement }}</p>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="profile-sidebar">
+        <div class="sidebar-card">
+          <span class="sidebar-icon">🌱</span>
+
+          <h3>Support local creativity</h3>
+
+          <p>
+            Discovering local talent is just the beginning. Supporting, sharing
+            and recommending creative work helps our community grow.
+          </p>
+
+          <a routerLink="/local-creatives" class="sidebar-button">
+            Discover more creatives
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="sidebar-note">
+          <span>✦</span>
+
+          <p>
+            Every creative has a story worth sharing. Let's give local talent
+            the recognition it deserves.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROFILE CONTACT CTA -->
+    <section class="profile-contact">
+      <div class="contact-content">
+        <span class="section-kicker">BE PART OF THE MOVEMENT</span>
+
+        <h2>
+          Want your creative work
+          <span>to be discovered?</span>
+        </h2>
+
+        <p>
+          Are you a local creative interested in being featured? Get in touch
+          with the Tshepisong Digital Hub team.
+        </p>
+
+        <a routerLink="/contact" class="contact-button">
+          Get in touch <span>→</span>
+        </a>
+      </div>
+    </section>
+  } @else {
+    <!-- PROFILE NOT FOUND -->
+    <section class="not-found">
+      <span class="not-found-icon">✦</span>
+
+      <span class="section-kicker">PROFILE NOT FOUND</span>
+
+      <h1>We couldn't find this creative.</h1>
+
+      <p>
+        The profile may have moved or may not have been published yet. Explore
+        the other creatives featured on our platform.
+      </p>
+
+      <a routerLink="/local-creatives" class="contact-button">
+        Explore Local Creatives →
+      </a>
+    </section>
+  }
+</main>

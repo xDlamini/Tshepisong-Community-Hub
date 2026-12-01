@@ -143,8 +143,8 @@ export class BusinessesService {
       isFeatured: false,
     },
     {
-      id: 'goodhope',
-      name: "GOODHOPE DAYCARE",
+      id: 'transport',
+      name: "Goods Transportation",
       category: 'transport',
       categoryLabel: 'Transport',
       description: '🚚 Reliable and affordable transport services for local and long-distance trips, offering safe, convenient and comfortable travel for individuals, families and groups.',

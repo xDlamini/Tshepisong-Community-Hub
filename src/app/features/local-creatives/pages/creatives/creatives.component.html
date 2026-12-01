@@ -1,0 +1,235 @@
+<main class="creatives-page">
+  <!-- HERO -->
+  <section class="creatives-hero">
+    <div class="hero-content">
+      <span class="eyebrow">
+        <span class="eyebrow-line"></span>
+        THE CREATIVE SIDE OF OUR COMMUNITY
+      </span>
+
+      <h1>
+        The talent is here.
+        <span>Let's put it in the spotlight.</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover the musicians, artists, designers, performers and makers
+        bringing creativity to life in Tshepisong and neighbouring communities.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#discover-creatives" class="btn-primary">
+          Discover local talent
+          <span>→</span>
+        </a>
+
+        <a routerLink="/contact" class="btn-secondary"> Get involved </a>
+      </div>
+
+      <div class="hero-note">
+        <span class="note-icon">✦</span>
+        Local creativity deserves to be seen, celebrated and supported.
+      </div>
+    </div>
+
+    <div class="hero-artwork" aria-hidden="true">
+      <div class="artwork-circle circle-one"></div>
+      <div class="artwork-circle circle-two"></div>
+
+      <div class="artwork-card card-top">
+        <span>🎨</span>
+        <small>CREATE</small>
+      </div>
+
+      <div class="artwork-card card-middle">
+        <span>🎵</span>
+        <small>EXPRESS</small>
+      </div>
+
+      <div class="artwork-card card-bottom">
+        <span>💃</span>
+        <small>INSPIRE</small>
+      </div>
+
+      <div class="artwork-caption">
+        <span>✦</span>
+        Made in our community
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="intro-section">
+    <div class="section-heading">
+      <span class="section-kicker">MORE THAN A SHOWCASE</span>
+
+      <h2>
+        Every creative has a story.
+        <span>Let's help tell it.</span>
+      </h2>
+    </div>
+
+    <p class="intro-description">
+      From music and fashion to visual art and performance, our community is
+      full of people with something special to share. This is where their work
+      gets a platform and their stories get an audience.
+    </p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="category-section" id="discover-creatives">
+    <div class="section-heading">
+      <span class="section-kicker">EXPLORE THE TALENT</span>
+      <h2>What inspires you?</h2>
+      <p>Explore creativity across different fields.</p>
+    </div>
+
+    <div class="category-filters">
+      @for (category of categories; track category) {
+      <button
+        type="button"
+        class="category-filter"
+        [class.active]="selectedCategory() === category"
+        [attr.aria-pressed]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+      }
+    </div>
+  </section>
+
+  <!-- FEATURED CREATIVE -->
+  @if (selectedCategory() === 'All') {
+  <section class="featured-section">
+    <div class="featured-label">
+      <span class="featured-star">✦</span>
+      FEATURED CREATIVE
+    </div>
+
+    <div class="featured-card">
+      <div class="featured-visual">
+        <div class="visual-decoration decoration-one"></div>
+        <div class="visual-decoration decoration-two"></div>
+
+        <span class="featured-icon"> {{ featuredCreative.icon }} </span>
+
+        <span class="visual-caption"> CREATIVE SPOTLIGHT </span>
+      </div>
+
+      <div class="featured-content">
+        <span class="profile-category"> {{ featuredCreative.category }} </span>
+
+        <h2>{{ featuredCreative.name }}</h2>
+
+        <p>{{ featuredCreative.description }}</p>
+
+        <div class="profile-location">
+          <span>⌖</span>
+          {{ featuredCreative.location }}
+        </div>
+
+        <a
+          [routerLink]="['/local-creatives', featuredCreative.slug]"
+          class="text-link"
+        >
+          Explore profile <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  }
+
+  <!-- CREATIVE GALLERY -->
+  <section class="gallery-section">
+    <div class="gallery-heading">
+      <div>
+        <span class="section-kicker">MEET THE CREATIVES</span>
+        <h2>
+          {{ selectedCategory() === 'All' ? 'Discover more talent' :
+          selectedCategory() }}
+        </h2>
+      </div>
+
+      <span class="results-count">
+        {{ displayedCreatives().length }} {{ displayedCreatives().length === 1 ?
+        'profile' : 'profiles' }}
+      </span>
+    </div>
+
+    @if (displayedCreatives().length > 0) {
+    <div class="creatives-grid">
+      @for (creative of displayedCreatives(); track creative.slug) {
+      <article class="creative-card">
+        <div class="creative-image">
+          <span class="creative-icon"> {{ creative.icon }} </span>
+
+          <span class="preview-label"> PROFILE PREVIEW </span>
+        </div>
+
+        <div class="creative-details">
+          <span class="profile-category"> {{ creative.category }} </span>
+
+          <h3>{{ creative.name }}</h3>
+
+          <p>{{ creative.description }}</p>
+
+          <div class="card-footer">
+            <span class="profile-location">
+              <span>⌖</span>
+              {{ creative.location }}
+            </span>
+
+            <a
+              [routerLink]="['/local-creatives', creative.slug]"
+              [attr.aria-label]="'View ' + creative.name"
+            >
+              View profile →
+            </a>
+          </div>
+        </div>
+      </article>
+      }
+    </div>
+    } @else {
+    <div class="empty-state">
+      <span class="empty-icon">✦</span>
+      <h3>Something creative is coming.</h3>
+      <p>
+        We are working on showcasing more creatives in this category. Check back
+        soon.
+      </p>
+
+      <button type="button" class="btn-primary" (click)="selectCategory('All')">
+        Explore all categories
+      </button>
+    </div>
+    }
+  </section>
+
+  <!-- SUBMISSION CTA -->
+  <section class="submission-section">
+    <div class="submission-decoration">✦</div>
+
+    <div class="submission-content">
+      <span class="section-kicker">YOUR TALENT BELONGS HERE</span>
+
+      <h2>
+        Are you a creative?
+        <span>Let's showcase your work.</span>
+      </h2>
+
+      <p>
+        Whether you sing, dance, design, draw, create or perform, we want to
+        help more people discover what you do.
+      </p>
+
+      <a routerLink="/contact" class="submission-button">
+        Get in touch with our team
+        <span>→</span>
+      </a>
+
+      <small> Profiles are reviewed before being published. </small>
+    </div>
+  </section>
+</main>

@@ -1,3 +1,4 @@
+
 import { Component, signal, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgClass } from '@angular/common';
@@ -22,6 +23,7 @@ export class HeaderComponent {
     { label: 'About', route: '/about' },
     { label: 'Places', route: '/spotlight' },
     { label: 'Businesses', route: '/businesses' },
+    { label: 'Local Creatives', route: '/local-creatives' },
     { label: 'Opportunities', route: '/careers' },
     { label: 'Services', route: '/services' },
     { label: 'Get Involved', route: '/contact' },
