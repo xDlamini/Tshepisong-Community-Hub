@@ -81,7 +81,7 @@
       </a>
 
       <!-- SHARE AN INITIATIVE -->
-      <a href="#contact-form" class="participation-card">
+      <a href="#contact-options" class="participation-card">
         <div class="participation-icon">💡</div>
         <span class="participation-number">04</span>
 
@@ -98,9 +98,9 @@
 
     <div class="participation-message">
       <div>
-        <span class="participation-message-label"
-          >A COMMUNITY BUILT TOGETHER</span
-        >
+        <span class="participation-message-label">
+          A COMMUNITY BUILT TOGETHER
+        </span>
         <h3>Everyone has something valuable to contribute.</h3>
         <p>
           Whether you have time, skills, knowledge or an idea, there's a place
@@ -258,7 +258,7 @@
         section grows.
       </p>
 
-      <a href="#contact-form" class="initiative-submit-link">
+      <a href="#contact-options" class="initiative-submit-link">
         Know about a community initiative? Tell us →
       </a>
     </div>
@@ -288,17 +288,17 @@
       <h3>Every hero has a story worth sharing.</h3>
 
       <p>
-        We're building a collection of inspiring stories featuring local
-        coaches, mentors, community leaders, creatives and everyday people
-        making a difference.
+        Our Community Heroes section celebrates local coaches, mentors,
+        community leaders, creatives and everyday people making a difference in
+        Tshepisong.
       </p>
 
       <p class="heroes-empty-note">
-        Community Hero profiles will appear here as stories are collected and
-        verified.
+        Know someone whose contribution deserves recognition? Send us their
+        story and we'll be in touch about a possible feature.
       </p>
 
-      <a href="#contact-form" class="initiative-submit-link">
+      <a href="#contact-options" class="initiative-submit-link">
         Nominate a community hero →
       </a>
     </div>
@@ -306,369 +306,97 @@
 </section>
 
 <!-- =========================================
-     EXISTING GET INVOLVED FORMS
-     PRESERVED FROM YOUR ORIGINAL HTML
+     CONTACT OPTIONS
 ========================================= -->
-<div class="section-pad">
-  <div class="container">
-    @if (submitted()) {
-      <div class="success-banner" role="alert">
-        <span class="success-icon">✅</span>
+<section id="contact-options" class="connect-section">
+  <div class="connect-container">
+    <div class="connect-heading">
+      <span class="participation-eyebrow">LET'S CONNECT</span>
+
+      <h2>Have Something to Share?</h2>
+
+      <p>
+        Whether you want to volunteer, share a community initiative, nominate a
+        Community Hero, submit an event or enquire about a business listing,
+        choose the contact method that works best for you.
+      </p>
+    </div>
+
+    <div class="connect-grid">
+      <!-- WHATSAPP -->
+      <a
+        class="connect-card connect-whatsapp"
+        href="https://wa.me/27XXXXXXXXX?text=Hello%20Tshepisong%20Digital%20Hub%2C%20I%20would%20like%20to%20get%20in%20touch."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact Tshepisong Digital Hub on WhatsApp"
+      >
+        <span class="connect-icon" aria-hidden="true">💬</span>
+        <span class="connect-channel">WHATSAPP</span>
+
+        <h3>Chat With Us</h3>
+
+        <p>For quick questions, community submissions and general enquiries.</p>
+
+        <span class="connect-action">Start a WhatsApp chat →</span>
+      </a>
+
+      <!-- FACEBOOK MESSENGER -->
+      <a
+        class="connect-card connect-messenger"
+        href="https://m.me/tshepisongdigitalhub"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message Tshepisong Digital Hub on Facebook Messenger"
+      >
+        <span class="connect-icon" aria-hidden="true">✉️</span>
+        <span class="connect-channel">FACEBOOK MESSENGER</span>
+
+        <h3>Send Us a Message</h3>
+
+        <p>Reach out through our Facebook page and join the conversation.</p>
+
+        <span class="connect-action">Open Messenger →</span>
+      </a>
+
+      <!-- EMAIL -->
+      <a
+        class="connect-card connect-email"
+        href="mailto:tshepisongdigitalhub@gmail.com?subject=Tshepisong%20Digital%20Hub%20Enquiry"
+        aria-label="Email Tshepisong Digital Hub"
+      >
+        <span class="connect-icon" aria-hidden="true">📧</span>
+        <span class="connect-channel">EMAIL</span>
+
+        <h3>Send an Email</h3>
+
+        <p>
+          Best for detailed enquiries, partnership proposals and information.
+        </p>
+
+        <span class="connect-action">Email us →</span>
+      </a>
+    </div>
+
+    <!-- LOCATION AND FACEBOOK -->
+    <div class="connect-footer">
+      <div class="connect-location">
+        <span class="connect-location-icon" aria-hidden="true">📍</span>
 
         <div>
-          <strong>Thank you! We received your submission.</strong>
-          <p>We'll review and get back to you within 3 working days.</p>
+          <strong>Rooted in the community</strong>
+          <span>Tshepisong, Roodepoort, Johannesburg, Gauteng</span>
         </div>
       </div>
-    }
 
-    <!-- CHOICE CARDS -->
-    <div class="choice-grid">
       <a
-        class="choice-card"
-        href="#list-business"
-        aria-label="List My Business"
+        class="connect-facebook"
+        href="https://www.facebook.com/tshepisongdigitalhub"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <span class="choice-icon">🏪</span>
-        <h3>List My Business</h3>
-        <p>Get visible to hundreds of residents — free</p>
+        Visit our Facebook page →
       </a>
-
-      <a class="choice-card" href="#contact-form" aria-label="Send a Message">
-        <span class="choice-icon">💬</span>
-        <h3>Send a Message</h3>
-        <p>Questions, suggestions, community stories</p>
-      </a>
-
-      <a class="choice-card" href="#contact-form" aria-label="Post a Notice">
-        <span class="choice-icon">📢</span>
-        <h3>Post a Notice</h3>
-        <p>Share an event or community announcement</p>
-      </a>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="contact-layout">
-      <!-- =====================================
-           BUSINESS LISTING FORM
-      ====================================== -->
-      <section id="list-business" aria-labelledby="biz-form-title">
-        <app-section-header
-          eyebrow="Business Listing"
-          title="List Your Business — Free"
-          subtitle="Fill in the form below. We'll have your business listed within 3 working days."
-        />
-
-        <form
-          [formGroup]="businessForm"
-          (ngSubmit)="onSubmitBusiness()"
-          novalidate
-        >
-          <div class="form-group">
-            <label class="form-label" for="businessName">
-              Business Name *
-            </label>
-
-            <input
-              id="businessName"
-              class="form-input"
-              formControlName="businessName"
-              type="text"
-              placeholder="e.g. Mama Zinhle's Hair Salon"
-              [class.invalid]="
-                businessForm.get('businessName')?.invalid &&
-                businessForm.get('businessName')?.touched
-              "
-            />
-
-            @if (
-              businessForm.get("businessName")?.invalid &&
-              businessForm.get("businessName")?.touched
-            ) {
-              <span class="form-error"> Business name is required </span>
-            }
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="category"> Category * </label>
-
-            <select
-              id="category"
-              class="form-select"
-              formControlName="category"
-              [class.invalid]="
-                businessForm.get('category')?.invalid &&
-                businessForm.get('category')?.touched
-              "
-            >
-              <option value="">Select a category...</option>
-
-              @for (cat of categories; track cat) {
-                <option [value]="cat">{{ cat }}</option>
-              }
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="description">
-              Short Description * (max 200 chars)
-            </label>
-
-            <textarea
-              id="description"
-              class="form-textarea"
-              formControlName="description"
-              rows="3"
-              placeholder="Describe what your business offers in 1–2 sentences..."
-              [class.invalid]="
-                businessForm.get('description')?.invalid &&
-                businessForm.get('description')?.touched
-              "
-            ></textarea>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="phone"> Phone Number * </label>
-
-              <input
-                id="phone"
-                class="form-input"
-                formControlName="phone"
-                type="tel"
-                placeholder="e.g. 072 123 4567"
-                [class.invalid]="
-                  businessForm.get('phone')?.invalid &&
-                  businessForm.get('phone')?.touched
-                "
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="whatsapp">
-                WhatsApp (optional)
-              </label>
-
-              <input
-                id="whatsapp"
-                class="form-input"
-                formControlName="whatsapp"
-                type="tel"
-                placeholder="e.g. 072 123 4567"
-              />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="address">
-              Address in Tshepisong
-            </label>
-
-            <input
-              id="address"
-              class="form-input"
-              formControlName="address"
-              type="text"
-              placeholder="Street or area name"
-            />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="ownerName"> Your Name * </label>
-
-              <input
-                id="ownerName"
-                class="form-input"
-                formControlName="ownerName"
-                type="text"
-                placeholder="Full name"
-                [class.invalid]="
-                  businessForm.get('ownerName')?.invalid &&
-                  businessForm.get('ownerName')?.touched
-                "
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="ownerEmail"> Your Email * </label>
-
-              <input
-                id="ownerEmail"
-                class="form-input"
-                formControlName="ownerEmail"
-                type="email"
-                placeholder="name@email.com"
-                [class.invalid]="
-                  businessForm.get('ownerEmail')?.invalid &&
-                  businessForm.get('ownerEmail')?.touched
-                "
-              />
-            </div>
-          </div>
-
-          @if (submitError()) {
-            <div class="form-error-box" role="alert">
-              {{ submitError() }}
-            </div>
-          }
-
-          <button
-            type="submit"
-            class="btn btn-secondary form-submit"
-            [disabled]="submitting()"
-          >
-            {{ submitting() ? "Submitting..." : "Submit My Business →" }}
-          </button>
-
-          <p class="form-note">
-            We review all submissions. Your details will only appear publicly
-            once approved.
-          </p>
-        </form>
-      </section>
-
-      <!-- =====================================
-           CONTACT SIDEBAR
-      ====================================== -->
-      <aside class="contact-sidebar">
-        <div class="contact-info-card">
-          <h3>Connect With Us</h3>
-
-          <p>
-            Got a question, a community story, or a suggestion? We read every
-            message and respond within 2 working days.
-          </p>
-
-          <div class="info-items">
-            <div class="info-item">
-              <div class="info-icon">📍</div>
-
-              <div>
-                <strong>Location</strong>
-                <span>
-                  Tshepisong, Roodepoort<br />
-                  Johannesburg, Gauteng
-                </span>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <div class="info-icon">📧</div>
-
-              <div>
-                <strong>Email</strong>
-                <span>tshepisongdigitalhub&#64;gmail.com</span>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <div class="info-icon">⏰</div>
-
-              <div>
-                <strong>Response Time</strong>
-                <span>Within 3 working days</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="social-links">
-            <span class="social-label">Join us online</span>
-
-            <div class="social-btns">
-              <a
-                class="social-btn"
-                href="https://www.facebook.com/tshepisongdigitalhub"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                📘 Facebook
-              </a>
-
-              <a
-                class="social-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                💬 WhatsApp
-              </a>
-
-              <a
-                class="social-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                📷 Instagram
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- =====================================
-             GENERAL ENQUIRY FORM
-        ====================================== -->
-        <section id="contact-form" aria-labelledby="contact-form-title">
-          <h3
-            id="contact-form-title"
-            style="font-family: var(--font-display); margin: 1.5rem 0 1rem"
-          >
-            General Enquiry
-          </h3>
-
-          <form
-            [formGroup]="contactForm"
-            (ngSubmit)="onSubmitContact()"
-            novalidate
-          >
-            <div class="form-group">
-              <label class="form-label" for="cName"> Your Name * </label>
-
-              <input
-                id="cName"
-                class="form-input"
-                formControlName="name"
-                type="text"
-                placeholder="Full name"
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="cEmail"> Email * </label>
-
-              <input
-                id="cEmail"
-                class="form-input"
-                formControlName="email"
-                type="email"
-                placeholder="name@email.com"
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="cMsg"> Message * </label>
-
-              <textarea
-                id="cMsg"
-                class="form-textarea"
-                formControlName="message"
-                rows="4"
-                placeholder="What would you like to tell us?"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              class="btn btn-primary form-submit"
-              [disabled]="submitting()"
-            >
-              {{ submitting() ? "Sending..." : "Send Message →" }}
-            </button>
-          </form>
-        </section>
-      </aside>
     </div>
   </div>
-</div>
+</section>

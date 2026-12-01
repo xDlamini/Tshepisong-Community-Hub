@@ -142,6 +142,19 @@ export class BusinessesService {
       hours: 'Mon–Sun · 06:00–21:00',
       isFeatured: false,
     },
+    {
+      id: 'goodhope',
+      name: "GOODHOPE DAYCARE",
+      category: 'transport',
+      categoryLabel: 'Transport',
+      description: '🚚 Reliable and affordable transport services for local and long-distance trips, offering safe, convenient and comfortable travel for individuals, families and groups.',
+      emoji: '🛒',
+      imageUrl: 'assets/images/transport.jpg',
+      phone: '077 678 9012',
+      address: 'Corner Hope & Main, Tshepisong',
+      hours: 'Mon–Sun · 06:00–21:00',
+      isFeatured: false,
+    },
 
   ]);
 
