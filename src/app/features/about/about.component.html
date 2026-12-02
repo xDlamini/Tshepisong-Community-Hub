@@ -1,20 +1,34 @@
-<!-- ── PAGE HERO ── -->
+<!-- HERO -->
 <section class="page-hero">
-  <div class="hero-bg">
-    <div class="hero-pattern"></div>
-    <div class="hero-circles"></div>
-  </div>
+  <div class="hero-overlay"></div>
+
   <div class="hero-content">
-    <div class="hero-badge">Our Story</div>
-    <h1>Tshepisong —<br />A Name That Means <em>Hope.</em></h1>
-    <p>
-      A township west of Johannesburg, built on community, resilience, and the
-      spirit of togetherness.
+    <span class="hero-badge">Our Story · Our Identity</span>
+
+    <p class="hero-location">📍 Tshepisong · Roodepoort · Johannesburg</p>
+
+    <h1>
+      Tshepisong —
+      <br />
+      A Name That Means <em>Hope.</em>
+    </h1>
+
+    <p class="hero-description">
+      More than a place. A community shaped by its people, stories, resilience
+      and dreams for the future.
     </p>
+
+    <a class="btn btn-primary" routerLink="/spotlight">
+      Discover Tshepisong →
+    </a>
+  </div>
+
+  <div class="hero-caption">
+    A place to call home. A community to be proud of.
   </div>
 </section>
 
-<!-- ── OUR STORY ── -->
+<!-- OUR STORY -->
 <section class="section-pad">
   <div class="container">
     <div class="story-grid">
@@ -23,67 +37,98 @@
           eyebrow="Our Story"
           title="Rooted in Community. Built on Hope."
         />
+
         <p>
-          Tshepisong is located in Roodepoort, west of Johannesburg. The name —
-          derived from Sesotho — carries the meaning of <strong>hope</strong>,
-          and hope is exactly what this community embodies every single day.
+          Tshepisong is located in Roodepoort, west of Johannesburg. The name,
+          derived from Sesotho, carries the meaning of
+          <strong>hope</strong> — a word that speaks to the aspirations and
+          spirit of this community.
         </p>
+
         <p>
-          From its founding as a residential township, Tshepisong has grown into
-          a vibrant, self-sustaining community of families, entrepreneurs,
-          learners, faith communities and leaders. Our streets are alive with
-          the sound of children, music, and business.
+          Over the years, Tshepisong has grown into a vibrant residential
+          community of families, entrepreneurs, learners, faith communities,
+          local organisations and leaders.
         </p>
+
         <p>
-          This website is a digital home — a place where our community can be
-          seen, celebrated, and connected. We believe Tshepisong deserves to be
-          on the map, and this is our first step in making that happen.
+          Every street holds stories. Every generation brings new ideas. From
+          everyday acts of kindness to local initiatives, there is more to
+          Tshepisong than meets the eye.
         </p>
-        <a
-          class="btn btn-secondary"
-          style="margin-top: 1.25rem"
-          routerLink="/spotlight"
-        >
+
+        <p>
+          This platform is a digital home where our community can be discovered,
+          celebrated and connected. We believe Tshepisong deserves to be seen,
+          heard and recognised.
+        </p>
+
+        <a class="btn btn-secondary story-button" routerLink="/spotlight">
           Explore Our Community →
         </a>
       </div>
 
-      <div
+      <button
         class="story-photo"
-        aria-label="Aerial view of Tshepisong"
-        role="img"
+        type="button"
+        aria-label="View Tshepisong photograph"
+        (click)="openGallery(0)"
       >
-        <img
-          class="story-photo-img"
-          [attr.src]="'assets/images/park.jpg'"
-          [attr.alt]="'Tshepisong community — Roodepoort, Johannesburg'"
-        />
-        <div class="photo-caption">Tshepisong · Roodepoort · Johannesburg</div>
-      </div>
+        <img src="assets/images/park.jpg" alt="A view of Tshepisong" />
+        <span class="story-photo-caption">
+          <span>📍</span>
+          Tshepisong · Roodepoort · Johannesburg
+        </span>
+        <span class="photo-view-hint">View photograph ↗</span>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- ── KEY FACTS ── -->
-<section class="facts-band">
+<!-- COMMUNITY IDENTITY -->
+<section class="identity-section section-light">
   <div class="container">
     <app-section-header
-      eyebrow="Key Facts"
-      title="Tshepisong at a Glance"
-      [onDark]="true"
+      eyebrow="Our Identity"
+      title="More Than a Place. A Community."
+      subtitle="The people, culture and ambition that make Tshepisong what it is."
+      [centered]="true"
     />
-    <div class="facts-grid">
-      @for (fact of facts; track fact.label) {
-        <div class="fact-card">
-          <div class="fact-num">{{ fact.num }}</div>
-          <div class="fact-label">{{ fact.label }}</div>
-        </div>
+
+    <div class="identity-grid">
+      @for (item of communityHighlights; track item.title) {
+        <article class="identity-card">
+          <span class="identity-icon">{{ item.emoji }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
+        </article>
       }
     </div>
   </div>
 </section>
 
-<!-- ── COMMUNITY VALUES ── -->
+<!-- KEY FACTS -->
+<section class="facts-band">
+  <div class="container">
+    <app-section-header
+      eyebrow="Key Facts"
+      title="Tshepisong at a Glance"
+      subtitle="A few facts about our community."
+      [onDark]="true"
+    />
+
+    <div class="facts-grid">
+      @for (fact of facts; track fact.label) {
+        <article class="fact-card">
+          <div class="fact-num">{{ fact.num }}</div>
+          <div class="fact-label">{{ fact.label }}</div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY VALUES -->
 <section class="section-pad">
   <div class="container">
     <app-section-header
@@ -92,57 +137,153 @@
       subtitle="The principles that unite and define the people of Tshepisong."
       [centered]="true"
     />
+
     <div class="values-grid">
       @for (val of values; track val.title) {
-        <div class="value-card">
+        <article class="value-card">
           <div class="value-icon" aria-hidden="true">{{ val.emoji }}</div>
           <h3 class="value-title">{{ val.title }}</h3>
           <p class="value-desc">{{ val.desc }}</p>
-        </div>
+        </article>
       }
     </div>
   </div>
 </section>
 
-<!-- ── PHOTO GALLERY ── -->
-<section class="section-pad section-light">
+<!-- PEOPLE OF TSHEPISONG -->
+<section class="people-section section-light">
+  <div class="container">
+    <div class="people-grid">
+      <div class="people-intro">
+        <app-section-header
+          eyebrow="Our People"
+          title="Every Community Has Its Changemakers."
+          subtitle="Behind every initiative, achievement and positive change are people who choose to make a difference."
+        />
+
+        <p>
+          From coaches and mentors to entrepreneurs, artists, volunteers and
+          community leaders, we believe their contributions deserve recognition.
+        </p>
+
+        <a class="btn btn-secondary" routerLink="/community-heroes">
+          Meet Our Community Heroes →
+        </a>
+      </div>
+
+      <div class="people-visual">
+        <div class="people-visual-main">
+          <span>🤝</span>
+          <p>Our people. Our stories. Our community.</p>
+        </div>
+
+        <div class="people-visual-note">
+          <strong>Every contribution matters.</strong>
+          <span>Celebrating the people who help Tshepisong grow.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="section-pad gallery-section">
   <div class="container">
     <app-section-header
       eyebrow="Our Community in Photos"
       title="A Glimpse of Tshepisong"
-      subtitle="Real places, real people, real pride."
+      subtitle="Real places, real moments and snapshots of community life."
     />
 
     <div class="gallery-grid">
-      @for (img of aboutImages; track img.id) {
-        <div
+      @for (img of aboutImages; track img.id; let i = $index) {
+        <button
           class="gallery-item"
-          [class.gallery-item--wide]="img.id === 1"
-          role="img"
-          [attr.aria-label]="img.alt"
+          [class.gallery-item--wide]="i === 0"
+          type="button"
+          (click)="openGallery(i)"
+          [attr.aria-label]="'View ' + img.alt"
         >
-          <img class="gallery-img" [attr.src]="img.src" [attr.alt]="img.alt" />
-        </div>
+          <img
+            class="gallery-img"
+            [src]="img.src"
+            [alt]="img.alt"
+            loading="lazy"
+          />
+
+          <span class="gallery-view-icon" aria-hidden="true">↗</span>
+        </button>
       }
     </div>
 
     <p class="gallery-note">
-      📸 Have a photo of Tshepisong to share??
-      <a routerLink="/contact">Send it to us</a> and we'll add it to the
-      gallery.
+      📸 Have a photograph of Tshepisong to share?
+      <a routerLink="/contact">Send it to us</a> and help tell our story.
     </p>
   </div>
 </section>
 
-<!-- ── CONTRIBUTE CTA ── -->
+<!-- IMAGE LIGHTBOX -->
+@if (activeImage; as image) {
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Community photo viewer"
+    tabindex="-1"
+    (click)="closeGallery()"
+  >
+    <button
+      class="lightbox-close"
+      type="button"
+      aria-label="Close photo viewer"
+      (click)="closeGallery()"
+    >
+      ✕
+    </button>
+
+    <button
+      class="lightbox-arrow lightbox-prev"
+      type="button"
+      aria-label="Previous photograph"
+      (click)="showPreviousImage(); $event.stopPropagation()"
+    >
+      ‹
+    </button>
+
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <img [src]="image.src" [alt]="image.alt" />
+
+      <div class="lightbox-caption">
+        <span>{{ image.caption }}</span>
+        <span> {{ selectedImageIndex! + 1 }} / {{ aboutImages.length }} </span>
+      </div>
+    </div>
+
+    <button
+      class="lightbox-arrow lightbox-next"
+      type="button"
+      aria-label="Next photograph"
+      (click)="showNextImage(); $event.stopPropagation()"
+    >
+      ›
+    </button>
+  </div>
+}
+
+<!-- CONTRIBUTION CTA -->
 <section class="contribute-band">
   <div class="contribute-inner">
     <span class="sec-eyebrow">Your Stories Matter</span>
-    <h2>Share Your Tshepisong Story</h2>
+
+    <h2>Help Tell the Tshepisong Story.</h2>
+
     <p>
-      Do you have a memory, photo, or story about our community? This website
-      belongs to all of us — let's build it together.
+      Do you have a historical photograph, a special memory, a community
+      achievement or a story worth sharing? Help us build a digital record of
+      the place we call home.
     </p>
-    <a class="btn btn-primary" routerLink="/contact">Share Your Story →</a>
+
+    <a class="btn btn-primary" routerLink="/contact"> Share Your Story → </a>
   </div>
 </section>

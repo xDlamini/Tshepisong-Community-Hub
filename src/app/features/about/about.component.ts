@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+
+import { Component, HostListener } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 
@@ -10,45 +11,99 @@ import { SectionHeaderComponent } from '../../shared/components/section-header/s
   styleUrls: ['./about.component.css'],
 })
 export class AboutComponent {
+  selectedImageIndex: number | null = null;
 
   values = [
     {
       emoji: '🤝',
       title: 'Ubuntu',
-      desc: '"I am because we are." We look out for each other. Our strength has always been in togetherness.',
+      desc: 'Our strength comes from togetherness. We look out for one another and recognise the value every person brings.',
     },
     {
       emoji: '🏡',
       title: 'Pride of Place',
-      desc: 'We take ownership of our streets, our schools, our parks. Tshepisong is something to be proud of.',
+      desc: 'Our homes, streets, schools and shared spaces are part of our identity. Tshepisong is a community worth celebrating.',
     },
     {
       emoji: '🌱',
       title: 'Growth & Opportunity',
-      desc: 'Supporting local businesses, quality education and the youth so Tshepisong continues to rise.',
+      desc: 'We believe in creating opportunities through education, entrepreneurship, creativity and community participation.',
     },
   ];
 
   facts = [
     { num: 'Gauteng', label: 'Province' },
-    { num: 'Roodepoort', label: 'Municipality' },
-    { num: 'West JHB', label: 'Location' },
-    { num: 'Sesotho', label: 'Name Origin' },
-    { num: 'Hope', label: 'What Our Name Means' },
+    { num: 'Roodepoort', label: 'Area' },
+    { num: '1998', label: 'Established' },
+    { num: '6.56 km²', label: 'Area size' },
+    { num: '6,142', label: 'Residential stands' },
+    { num: 'Hope', label: 'Meaning of Tshepisong' },
+  ];
+
+  communityHighlights = [
+    {
+      emoji: '👥',
+      title: 'Our People',
+      desc: 'Families, young people, entrepreneurs, educators and community leaders who contribute to everyday life.',
+    },
+    {
+      emoji: '🎨',
+      title: 'Our Culture',
+      desc: 'Music, art, sport, creativity and traditions that bring people together and express our community identity.',
+    },
+    {
+      emoji: '🚀',
+      title: 'Our Ambition',
+      desc: 'A community with aspirations for learning, opportunity, entrepreneurship and a brighter future.',
+    },
   ];
 
   aboutImages = Array.from({ length: 14 }, (_, i) => ({
     id: i + 1,
     src: `assets/images/about/about-${i + 1}.jpg`,
-    alt: `Tshepisong photo ${i + 1}`,
+    alt: `Tshepisong community photograph ${i + 1}`,
+    caption: `A glimpse of Tshepisong · Photograph ${i + 1}`,
   }));
 
-  gallery = [
-    { emoji: '🏃', bg: 'linear-gradient(135deg,#1a4a1e,#2a7e35)', label: 'Community sport day' },
-    { emoji: '🏫', bg: 'linear-gradient(135deg,#1a2e5a,#2a4a8e)', label: 'Local school' },
-    { emoji: '📚', bg: 'linear-gradient(135deg,#5a3a0a,#8e5a15)', label: 'Public library' },
-    { emoji: '🎨', bg: 'linear-gradient(135deg,#3a1a5a,#5a2a8e)', label: 'Community mural' },
-    { emoji: '🌳', bg: 'linear-gradient(135deg,#1a5a3a,#2a8e5a)', label: 'Community parks' },
-    { emoji: '⚽', bg: 'linear-gradient(135deg,#5a1a1a,#8e2a2a)', label: 'Soccer match' },
-  ];
+  get activeImage() {
+    return this.selectedImageIndex === null
+      ? null
+      : this.aboutImages[this.selectedImageIndex] ?? null;
+  }
+
+  openGallery(index: number): void {
+    this.selectedImageIndex = index;
+  }
+
+  closeGallery(): void {
+    this.selectedImageIndex = null;
+  }
+
+  showNextImage(): void {
+    if (this.selectedImageIndex === null) return;
+
+    this.selectedImageIndex =
+      (this.selectedImageIndex + 1) % this.aboutImages.length;
+  }
+
+  showPreviousImage(): void {
+    if (this.selectedImageIndex === null) return;
+
+    this.selectedImageIndex =
+      (this.selectedImageIndex - 1 + this.aboutImages.length) %
+      this.aboutImages.length;
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboard(event: KeyboardEvent): void {
+    if (this.selectedImageIndex === null) return;
+
+    if (event.key === 'Escape') {
+      this.closeGallery();
+    } else if (event.key === 'ArrowRight') {
+      this.showNextImage();
+    } else if (event.key === 'ArrowLeft') {
+      this.showPreviousImage();
+    }
+  }
 }
