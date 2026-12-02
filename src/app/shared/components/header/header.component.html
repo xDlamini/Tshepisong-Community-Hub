@@ -1,8 +1,7 @@
 <header class="site-header">
   <div class="header-inner">
-
     <!-- Logo -->
-    <a class="logo" routerLink="/">
+    <a class="logo" routerLink="/" (click)="closeMobile()">
       <div class="logo-mark" aria-hidden="true">T</div>
       <div class="logo-text">
         <span class="logo-name">Tshepisong</span>
@@ -10,53 +9,144 @@
       </div>
     </a>
 
-    <!-- Desktop Nav -->
+    <!-- Desktop Navigation -->
     <nav class="desktop-nav" aria-label="Main navigation">
-      @for (item of navItems; track item.route) {
-        <a
-          class="nav-link"
-          [routerLink]="item.route"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: item.route === '/' }">
-          {{ item.label }}
-        </a>
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+
+      @for (group of navGroups; track group.label) {
+        <details class="nav-dropdown">
+          <summary class="nav-link">
+            {{ group.label }}
+            <span class="chevron">⌄</span>
+          </summary>
+
+          <div class="dropdown-menu">
+            @for (item of group.items; track item.route) {
+              <a
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                (click)="closeMobile()"
+              >
+                {{ item.label }}
+              </a>
+            }
+          </div>
+        </details>
       }
+
+      <a class="nav-link" routerLink="/about" routerLinkActive="active">
+        About
+      </a>
     </nav>
 
-    <!-- CTA + Hamburger -->
+    <!-- Header Actions -->
     <div class="header-actions">
-      <a class="btn-cta" routerLink="/contact">List My Business</a>
+      <a class="report-link" routerLink="/service-tracker">
+        <span aria-hidden="true">!</span>
+        Report Issue
+      </a>
+
+      <a class="btn-cta" routerLink="/contact"> List My Business </a>
+
       <button
         class="hamburger"
         [attr.aria-expanded]="mobileOpen()"
+        aria-controls="mobile-menu"
         aria-label="Toggle navigation"
-        (click)="toggleMobile()">
-        <span [class.open]="mobileOpen()">☰</span>
+        (click)="toggleMobile()"
+      >
+        ☰
       </button>
     </div>
   </div>
 </header>
 
-<!-- Mobile Menu Overlay -->
+<!-- Mobile Drawer -->
 @if (mobileOpen()) {
-  <div class="mobile-overlay" (click)="closeMobile()" aria-hidden="true"></div>
-  <nav class="mobile-menu" aria-label="Mobile navigation">
+  <div class="mobile-overlay" (click)="closeMobile()"></div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
     <div class="mobile-menu-top">
-      <div class="logo-mark" style="width:36px;height:36px;font-size:16px">T</div>
-      <button class="mobile-close" (click)="closeMobile()" aria-label="Close menu">✕</button>
-    </div>
-    @for (item of navItems; track item.route) {
-      <a
-        class="mobile-link"
-        [routerLink]="item.route"
-        routerLinkActive="mobile-link-active"
-        [routerLinkActiveOptions]="{ exact: item.route === '/' }"
-        (click)="closeMobile()">
-        {{ item.label }}
+      <a class="logo" routerLink="/" (click)="closeMobile()">
+        <div class="logo-mark">T</div>
+        <div class="logo-text">
+          <span class="logo-name">Tshepisong</span>
+          <span class="logo-sub">Community Hub</span>
+        </div>
       </a>
+
+      <button
+        class="mobile-close"
+        aria-label="Close menu"
+        (click)="closeMobile()"
+      >
+        ✕
+      </button>
+    </div>
+
+    <a
+      class="mobile-link"
+      routerLink="/"
+      routerLinkActive="mobile-link-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeMobile()"
+    >
+      Home
+    </a>
+
+    @for (group of navGroups; track group.label) {
+      <div class="mobile-group">
+        <button
+          class="mobile-link mobile-group-toggle"
+          [attr.aria-expanded]="mobileExpanded() === group.label"
+          (click)="toggleGroup(group.label)"
+        >
+          {{ group.label }}
+          <span>{{ mobileExpanded() === group.label ? "−" : "+" }}</span>
+        </button>
+
+        @if (mobileExpanded() === group.label) {
+          <div class="mobile-submenu">
+            @for (item of group.items; track item.route) {
+              <a
+                [routerLink]="item.route"
+                routerLinkActive="mobile-link-active"
+                (click)="closeMobile()"
+              >
+                {{ item.label }}
+              </a>
+            }
+          </div>
+        }
+      </div>
     }
+
+    <a
+      class="mobile-link"
+      routerLink="/about"
+      routerLinkActive="mobile-link-active"
+      (click)="closeMobile()"
+    >
+      About
+    </a>
+
+    <a
+      class="report-link mobile-report"
+      routerLink="/service-tracker"
+      (click)="closeMobile()"
+    >
+      ! Report an Issue
+    </a>
+
     <a class="btn-cta mobile-cta" routerLink="/contact" (click)="closeMobile()">
-      List My Business — Free
+      List My Business
     </a>
   </nav>
 }
