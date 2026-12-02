@@ -709,11 +709,17 @@
 }
 
 
+
 /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 900px) {
+  .participation-grid,
+  .volunteer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .connect-grid {
     grid-template-columns: 1fr;
   }
@@ -724,16 +730,40 @@
 }
 
 @media (max-width: 600px) {
+  .participation-overview,
+  .community-section,
   .connect-section {
     padding: 60px 16px;
   }
 
-  .connect-heading {
-    margin-bottom: 32px;
+  .participation-grid,
+  .volunteer-grid {
+    grid-template-columns: 1fr;
   }
 
+  .participation-card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .participation-message {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .volunteer-card,
   .connect-card {
     padding: 24px;
+  }
+
+  .initiative-empty-state,
+  .heroes-empty-state {
+    padding: 35px 20px;
+  }
+
+  .connect-heading {
+    margin-bottom: 32px;
   }
 
   .connect-footer {
@@ -744,10 +774,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .participation-card,
+  .volunteer-card,
   .connect-card {
     transition: none;
   }
 
+  .participation-card:hover,
+  .volunteer-card:hover,
   .connect-card:hover {
     transform: none;
   }

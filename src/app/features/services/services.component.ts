@@ -1,56 +1,99 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [RouterLink, SectionHeaderComponent],
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.css'],
 })
 export class ServicesComponent {
+  readonly callCentre = {
+    number: '0860 562 874',
+    tel: '0860562874',
+    website: 'https://www.joburg.org.za',
+    facebook: 'https://www.facebook.com/CityofJoburg',
+    x: 'https://x.com/CityofJoburgZA',
+  };
 
-  categories = [
-    { id: 'health', emoji: '🏥', name: 'Health & Clinics', anchor: '#health' },
-    { id: 'education', emoji: '🏫', name: 'Education', anchor: '#education' },
-    { id: 'govt', emoji: '🏛️', name: 'Government', anchor: '#govt' },
-    { id: 'transport', emoji: '🚌', name: 'Transport', anchor: '#transport' },
-    { id: 'emergency', emoji: '🚨', name: 'Emergency', anchor: '#emergency' },
-    { id: 'utilities', emoji: '⚡', name: 'Utilities', anchor: '#utilities' },
+  readonly categories = [
+    { id: 'municipal', icon: '🏛️', name: 'Municipal services' },
+    { id: 'facilities', icon: '🏢', name: 'Community facilities' },
+    { id: 'complaints', icon: '📢', name: 'Complaints & assistance' },
+    { id: 'safety', icon: '🛡️', name: 'Public safety' },
   ];
 
-  emergency = [
-    { num: '10111', label: '🚔 Police (SAPS)', tel: '10111' },
-    { num: '10177', label: '🚑 Ambulance (EMS)', tel: '10177' },
-    { num: '011 375 5911', label: '🚒 Fire & Rescue (CoJ)', tel: '0113755911' },
-    { num: '0860 037 566', label: '⚡ CityPower', tel: '0860037566' },
-    { num: '0800 002 587', label: '💧 Joburg Water', tel: '0800002587' },
-    { num: '080 000 4326', label: '📞 Social Services (DSD)', tel: '0800004326' },
-  ];
-
-  healthServices = [
+  readonly departments = [
     {
-      emoji: '🏥',
-      name: 'Tshepisong Community Clinic',
-      type: 'Primary Healthcare',
-      desc: 'Immunisations, HIV/TB testing, chronic medication, maternal health and general primary care. No appointment needed.',
-      hours: 'Mon–Fri · 07:30–16:00',
-      phone: '011 000 0003',
+      name: 'Johannesburg Roads Agency (JRA)',
+      icon: '🛣️',
+      description:
+        'Responsible for municipal roads and related infrastructure, including potholes, road signs, traffic signals and road markings.',
+      option: '5',
+      website: 'https://www.jra.org.za',
+      email: 'hotline@jra.org.za',
+      extra: 'JRA Find and Fix mobile app',
     },
     {
-      emoji: '🏨',
-      name: 'Leratong Hospital',
-      type: 'Nearest Public Hospital',
-      desc: 'Full public hospital with emergency, maternity and specialist services. Approximately 10 minutes from Tshepisong.',
-      hours: '24 Hours · 7 Days',
-      phone: '011 411 3500',
+      name: 'Pikitup',
+      icon: '♻️',
+      description:
+        'Provides waste-management services, including household refuse collection and waste removal.',
+      option: '4',
+      website: 'https://www.pikitup.co.za',
+      email: 'info@pikitup.co.za',
+    },
+    {
+      name: 'Johannesburg Water',
+      icon: '💧',
+      description:
+        'Handles municipal water and sanitation services, including water-supply problems, leaks and sewer-related issues.',
+      option: '3',
+    },
+    {
+      name: 'City Parks and Zoo',
+      icon: '🌳',
+      description:
+        'Looks after public parks, open spaces, recreational areas, trees and the Johannesburg Zoo.',
+      option: '0',
+      website: 'https://www.jhbcityparks.com',
+    },
+    {
+      name: 'City Power',
+      icon: '⚡',
+      description:
+        'Responsible for electricity distribution and electricity-related faults and service interruptions in its service areas.',
+      option: '2',
     },
   ];
 
-  transportItems = [
-    { emoji: '🚐', title: 'Minibus Taxis', desc: 'Routes to Roodepoort CBD, Park Station and Soweto run daily from the main taxi rank in Tshepisong.' },
-    { emoji: '🚌', title: 'Bus', desc: 'Routes connecting Tshepisong to central Johannesburg. See the CoJ website for timetables and fares.' },
-    { emoji: '🚂', title: 'In-drive/Uber/Bolt', desc: 'Nearest station is Roodepoort. Trains run to Park Station, Soweto and other Gauteng destinations.' },
+  readonly complaintContacts = [
+    {
+      name: 'City of Johannesburg Call Centre',
+      description:
+        'Contact the City for municipal enquiries, service requests and complaints.',
+      phone: '0860 562 874',
+      tel: '0860562874',
+    },
+    {
+      name: 'City of Johannesburg Ombudsman',
+      description:
+        'An independent channel for residents who want to raise concerns about municipal administration or unresolved complaints.',
+      phone: '010 288 2800',
+      tel: '0102882800',
+    },
   ];
+
+  readonly publicSafety = {
+    name: 'City of Johannesburg Public Safety',
+    description:
+      'Provides municipal public-safety services and supports safer communities.',
+    x: 'https://x.com/CoJPublicSafety',
+    handle: '@CoJPublicSafety',
+  };
+
+  readonly hallHire = {
+    dailyFee: 'R882',
+    paymentNote:
+      'Contact the relevant municipal office or facility to confirm the current fee, booking procedure and official payment details before making payment.',
+  };
 }

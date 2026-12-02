@@ -1,143 +1,212 @@
-<!-- ── HERO ── -->
-<section class="page-hero">
-  <div class="hero-bg"><div class="hero-pattern"></div><div class="hero-circles"></div></div>
-  <div class="hero-content">
-    <div class="hero-badge">Area Services</div>
-    <h1>Everything You Need —<br>Right Here in <em>Tshepisong.</em></h1>
-    <p>Find healthcare, education, government offices, transport routes and emergency contacts.</p>
-  </div>
-</section>
+<section class="services-page">
+  <!-- Hero -->
+  <header class="services-hero">
+    <div class="hero-content">
+      <span class="eyebrow">Tshepisong Community Guide</span>
+      <h1>Community Services</h1>
+      <p>
+        Find municipal contacts, access community resources and get practical
+        information to help you navigate everyday services.
+      </p>
 
-<div class="section-pad">
-  <div class="container">
-
-    <!-- ── CATEGORY QUICK LINKS ── -->
-    <app-section-header
-      eyebrow="Quick Navigation"
-      title="Service Categories"
-      subtitle="Tap a category to jump straight to the information you need."
-    />
-
-    <div class="categories-grid">
-      @for (cat of categories; track cat.id) {
-        <a class="cat-card" [href]="cat.anchor" [attr.aria-label]="cat.name">
-          <span class="cat-emoji" aria-hidden="true">{{ cat.emoji }}</span>
-          <span class="cat-name">{{ cat.name }}</span>
-        </a>
-      }
+      <a class="hero-button" href="#municipal">
+        Explore services <span aria-hidden="true">↓</span>
+      </a>
     </div>
+  </header>
 
-    <hr class="divider" style="margin: 3rem 0">
+  <!-- Quick navigation -->
+  <nav class="category-nav" aria-label="Community service categories">
+    @for (category of categories; track category.id) {
+      <a class="category-link" [href]="'#' + category.id">
+        <span class="category-icon">{{ category.icon }}</span>
+        <span>{{ category.name }}</span>
+      </a>
+    }
+  </nav>
 
-    <!-- ── HEALTH ── -->
-    <section id="health" aria-labelledby="health-title">
-      <app-section-header
-        eyebrow="Health"
-        title="Clinics & Healthcare"
-        subtitle="Medical services available in and near Tshepisong."
-      />
-      <div class="service-cards">
-        @for (svc of healthServices; track svc.name) {
-          <div class="service-card">
-            <div class="svc-logo">{{ svc.emoji }}</div>
-            <div class="svc-body">
-              <div class="svc-type">{{ svc.type }}</div>
-              <h3 class="svc-name">{{ svc.name }}</h3>
-              <p class="svc-desc">{{ svc.desc }}</p>
-              @if (svc.hours) {
-                <div class="svc-meta">🕐 {{ svc.hours }}</div>
-              }
-            </div>
-            <div class="svc-actions">
-              <a class="btn btn-secondary" [href]="'tel:' + svc.phone">📞 {{ svc.phone }}</a>
-            </div>
-          </div>
-        }
-      </div>
-    </section>
-
-    <hr class="divider">
-
-    <!-- ── EMERGENCY ── -->
-    <section id="emergency" aria-labelledby="emergency-title">
-      <app-section-header
-        eyebrow="Emergency"
-        title="Save These Numbers"
-        subtitle="Emergency contacts for Tshepisong and surrounding Roodepoort area."
-      />
-      <div class="emergency-card" role="complementary" aria-label="Emergency contacts">
-        <div class="emergency-header">
-          <span class="emergency-label">⚠️ Emergency Contacts — Available 24/7</span>
-        </div>
-        <div class="emergency-grid">
-          @for (emg of emergency; track emg.num) {
-            <a class="emg-item" [href]="'tel:' + emg.tel" [attr.aria-label]="emg.label + ' ' + emg.num">
-              <div class="emg-num">{{ emg.num }}</div>
-              <div class="emg-label">{{ emg.label }}</div>
-            </a>
-          }
-        </div>
-        <p class="emergency-note">
-          Tap any number to call directly from your phone.
+  <main class="services-content">
+    <!-- Municipal services -->
+    <section id="municipal" class="content-section">
+      <div class="section-heading">
+        <span class="eyebrow">Municipal support</span>
+        <h2>City of Johannesburg services</h2>
+        <p>
+          Need to report a municipal problem or contact a city department? Use
+          the City of Johannesburg call centre to reach the relevant team.
         </p>
       </div>
+
+      <article class="call-centre-card">
+        <div>
+          <span class="card-kicker">Main municipal contact</span>
+          <h3>City of Johannesburg Call Centre</h3>
+          <p>
+            Your central contact point for municipal enquiries, service requests
+            and complaints.
+          </p>
+          <a class="phone-link" [href]="'tel:' + callCentre.tel">
+            ☎ {{ callCentre.number }}
+          </a>
+        </div>
+
+        <div class="call-centre-links">
+          <a [href]="callCentre.website" target="_blank" rel="noopener">
+            Official website ↗
+          </a>
+          <a [href]="callCentre.facebook" target="_blank" rel="noopener">
+            Facebook ↗
+          </a>
+          <a [href]="callCentre.x" target="_blank" rel="noopener">
+            X / Twitter ↗
+          </a>
+        </div>
+      </article>
+
+      <div class="section-subheading">
+        <h3>Contact a specific department</h3>
+        <p>Call the main number and select the relevant option listed below.</p>
+      </div>
+
+      <div class="department-grid">
+        @for (department of departments; track department.name) {
+          <article class="department-card">
+            <div class="department-top">
+              <span class="department-icon">{{ department.icon }}</span>
+              <span class="option-label">
+                Call option {{ department.option }}
+              </span>
+            </div>
+
+            <h3>{{ department.name }}</h3>
+            <p>{{ department.description }}</p>
+
+            @if (department.extra) {
+              <p class="extra-info">{{ department.extra }}</p>
+            }
+
+            <div class="department-links">
+              @if (department.website) {
+                <a [href]="department.website" target="_blank" rel="noopener">
+                  Website ↗
+                </a>
+              }
+
+              @if (department.email) {
+                <a [href]="'mailto:' + department.email"> Email department </a>
+              }
+            </div>
+
+            <a class="department-call" href="tel:0860562874">
+              Call 0860 562 874
+            </a>
+          </article>
+        }
+      </div>
+
+      <div class="resident-tip">
+        <span class="tip-icon">💡</span>
+        <div>
+          <h3>Remember your reference number</h3>
+          <p>
+            When reporting a municipal issue, ask for a reference number and
+            keep it safe. You may need it when following up on your complaint.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <hr class="divider">
+    <!-- Community facilities -->
+    <section id="facilities" class="content-section">
+      <div class="section-heading">
+        <span class="eyebrow">Community resources</span>
+        <h2>Community hall hire</h2>
+        <p>
+          Planning a meeting, celebration, workshop or community gathering? Find
+          out about hiring a municipal community hall.
+        </p>
+      </div>
 
-    <!-- ── TRANSPORT ── -->
-    <section id="transport" aria-labelledby="transport-title">
-      <app-section-header
-        eyebrow="Getting Around"
-        title="Transport Options"
-        subtitle="How to get to and from Tshepisong."
-      />
-      <div class="transport-grid">
-        @for (t of transportItems; track t.title) {
-          <div class="transport-card">
-            <div class="transport-icon" aria-hidden="true">{{ t.emoji }}</div>
-            <h3 class="transport-title">{{ t.title }}</h3>
-            <p class="transport-desc">{{ t.desc }}</p>
+      <article class="hall-card">
+        <div class="hall-details">
+          <span class="hall-icon">🏢</span>
+          <h3>Community hall rental</h3>
+          <p>
+            The library information supplied lists the following daily hiring
+            fee.
+          </p>
+
+          <div class="hall-price">
+            <span>Listed hiring fee</span>
+            <strong>{{ hallHire.dailyFee }}</strong>
+            <small>Per day</small>
           </div>
+        </div>
+
+        <div class="hall-notice">
+          <h3>Before making payment</h3>
+          <p>{{ hallHire.paymentNote }}</p>
+          <p>
+            Confirm hall availability, booking requirements, applicable charges
+            and payment instructions with the responsible municipal office.
+          </p>
+          <a class="primary-button" href="tel:0860562874"> Contact the City </a>
+        </div>
+      </article>
+
+      <p class="source-note">
+        <strong>Information note:</strong> The R882 daily fee is based on
+        information collected from a library source. It should be confirmed with
+        the City before a booking is made.
+      </p>
+    </section>
+
+    <!-- Complaints -->
+    <section id="complaints" class="content-section">
+      <div class="section-heading">
+        <span class="eyebrow">Resident support</span>
+        <h2>Complaints and municipal assistance</h2>
+        <p>
+          If you need help with a municipal enquiry or want to raise a concern,
+          these are the contacts currently available in our directory.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        @for (contact of complaintContacts; track contact.name) {
+          <article class="contact-card">
+            <span class="contact-icon">📞</span>
+            <h3>{{ contact.name }}</h3>
+            <p>{{ contact.description }}</p>
+            <a class="phone-link" [href]="'tel:' + contact.tel">
+              {{ contact.phone }}
+            </a>
+          </article>
         }
       </div>
     </section>
 
-    <hr class="divider">
-
-    <!-- ── EDUCATION SECTION ── -->
-    <section id="education" aria-labelledby="education-title">
-      <app-section-header
-        eyebrow="Education"
-        title="Schools & Learning"
-        subtitle="Education services serving the people of Tshepisong."
-      />
-      <div class="info-cards">
-        <div class="info-card">
-          <div class="info-card-icon">🏫</div>
-          <h3>Schools in Tshepisong</h3>
-          <p>The area is served by multiple public schools from ECD (Grade R) through to secondary level. See our Community Spotlight for the full list.</p>
-          <a class="btn btn-ghost" routerLink="/spotlight" [queryParams]="{cat:'school'}">View All Schools →</a>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">📖</div>
-          <h3>Adult Learning & ABET</h3>
-          <p>Adult Basic Education and Training (ABET) programmes are available for residents who want to improve literacy and numeracy skills.</p>
-        </div>
-        <div class="info-card">
-          <div class="info-card-icon">🎓</div>
-          <h3>NSFAS & Bursaries</h3>
-          <p>Qualifying learners can apply for NSFAS funding for tertiary education. Visit the NSFAS website or contact your school guidance counsellor.</p>
-        </div>
+    <!-- Public safety -->
+    <section id="safety" class="content-section">
+      <div class="section-heading">
+        <span class="eyebrow">Community wellbeing</span>
+        <h2>Public safety</h2>
+        <p>
+          Stay informed about municipal public-safety services and community
+          safety initiatives.
+        </p>
       </div>
+
+      <article class="safety-card">
+        <span class="safety-icon">🛡️</span>
+        <div>
+          <h3>{{ publicSafety.name }}</h3>
+          <p>{{ publicSafety.description }}</p>
+          <a [href]="publicSafety.x" target="_blank" rel="noopener">
+            Follow {{ publicSafety.handle }} on X ↗
+          </a>
+        </div>
+      </article>
     </section>
-
-    <!-- ── SUGGEST CTA ── -->
-    <div class="suggest-band">
-      <h3>Know a service that should be listed here?</h3>
-      <p>Help us make this page more useful for every resident in Tshepisong.</p>
-      <a class="btn btn-primary" routerLink="/contact">Suggest a Service →</a>
-    </div>
-
-  </div>
-</div>
+  </main>
+</section>
