@@ -1,20 +1,40 @@
-<!-- businesses.component.html -->
+<!-- PAGE HERO -->
 <section class="page-hero">
   <div class="hero-bg">
     <div class="hero-pattern"></div>
     <div class="hero-circles"></div>
   </div>
+
   <div class="hero-content">
     <div class="hero-badge">Local Economy</div>
-    <h1>Shop Local.<br /><em>Grow Tshepisong.</em></h1>
+
+    <h1>
+      Shop Local.<br />
+      <em>Grow Tshepisong.</em>
+    </h1>
+
     <p>
       Every rand you spend here stays in Tshepisong. Support our entrepreneurs.
     </p>
   </div>
 </section>
 
-<div class="section-pad">
+<!-- BUSINESS DIRECTORY -->
+<section class="section-pad">
   <div class="container">
+    <div class="directory-heading">
+      <div>
+        <span class="section-eyebrow">Discover Local Businesses</span>
+        <h2>Our Business Directory</h2>
+        <p>Find local services, products and entrepreneurs.</p>
+      </div>
+
+      <div class="directory-total">
+        <strong>{{ filteredBusinesses().length }}</strong>
+        <span>Businesses</span>
+      </div>
+    </div>
+
     <app-filter-bar
       [options]="filterOptions"
       [activeValue]="activeFilter()"
@@ -22,50 +42,97 @@
       (filterChange)="onFilterChange($event)"
     />
 
-    <p class="result-count">
-      <strong>{{ filteredBusinesses().length }}</strong> business{{
-        filteredBusinesses().length !== 1 ? "es" : ""
-      }}
-      found
-    </p>
+    <div class="results-heading">
+      <p class="result-count">
+        <strong>{{ filteredBusinesses().length }}</strong>
+        business{{ filteredBusinesses().length !== 1 ? "es" : "" }} found
+      </p>
+
+      <span class="premium-legend">
+        ⭐ Premium listings offer additional product showcases
+      </span>
+    </div>
 
     <div class="biz-grid">
       @for (biz of filteredBusinesses(); track biz.id) {
         <app-business-card [business]="biz" />
       }
 
-      <!-- List Your Business Card -->
-      <a
-        class="list-biz-card"
-        routerLink="/contact"
-        aria-label="List your business"
-      >
-        <span class="list-icon">➕</span>
-        <h3>List Your Business Here</h3>
-        <p>Get in front of hundreds of residents — completely for only R100.</p>
-        <span class="btn btn-primary" style="pointer-events: none"
-          >📢 Promote Your Business – R100/Monthly!</span
-        >
-      </a>
+      <!-- LIST YOUR BUSINESS -->
+      <div class="list-biz-card">
+        <span class="list-icon">🏪</span>
+
+        <h3>Grow Your Business With Us</h3>
+
+        <p>
+          Give your business more visibility. Connect with customers right here
+          in Tshepisong.
+        </p>
+
+        <div class="listing-prices">
+          <div class="price-option">
+            <span class="price-label">Standard</span>
+            <strong>R150</strong>
+            <small>per month</small>
+            <ul>
+              <li>Business profile</li>
+              <li>One main image</li>
+              <li>Contact details</li>
+            </ul>
+          </div>
+
+          <div class="price-option premium-price">
+            <span class="price-label">⭐ Premium</span>
+            <strong>R250</strong>
+            <small>per month</small>
+            <ul>
+              <li>Everything in Standard</li>
+              <li>Up to 5 product images</li>
+              <li>Premium badge</li>
+              <li>Priority placement</li>
+            </ul>
+          </div>
+        </div>
+
+        <a class="btn btn-primary listing-cta" routerLink="/contact">
+          📢 List Your Business
+        </a>
+      </div>
+
+      @if (filteredBusinesses().length === 0) {
+        <div class="empty-state">
+          <span>🏪</span>
+          <h3>No businesses found</h3>
+          <p>Try selecting another category.</p>
+        </div>
+      }
     </div>
   </div>
-</div>
+</section>
 
+<!-- BUSINESS OF THE MONTH -->
 <section class="spotlight-band">
   <div class="container">
     <div class="spotlight-inner">
-      <div>
-        <span class="sec-eyebrow">Business of the Month</span>
+      <div class="spotlight-content">
+        <span class="sec-eyebrow"> Business of the Month </span>
+
         <h2>Meet Immaculate</h2>
+
         <p>
           "I started with one TV stand in my living room. Now I serve over 200
           families from Tshepisong and other communities every month. This
           community gave me everything — and I give it back every day."
         </p>
+
         <p class="spotlight-credit">— Immaculate, Carpenter Owner since 2016</p>
       </div>
-      <img src="assets/images/image12.jpg" alt="Immaculate carpentry work" />
-      <!-- <div class="spotlight-emoji" aria-hidden="true">💇</div> -->
+
+      <img
+        src="assets/images/image12.jpg"
+        alt="Immaculate carpentry work"
+        loading="lazy"
+      />
     </div>
   </div>
 </section>

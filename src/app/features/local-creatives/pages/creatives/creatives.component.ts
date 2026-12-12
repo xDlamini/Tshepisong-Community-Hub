@@ -38,7 +38,7 @@ export class CreativesComponent {
     creatives: Creative[] = [
         {
             slug: 'featured-musician',
-            name: 'Musician Profile Preview',
+            name: 'Verse-Star Profile Preview',
             category: 'Music & Entertainment',
             location: 'Tshepisong',
             description:

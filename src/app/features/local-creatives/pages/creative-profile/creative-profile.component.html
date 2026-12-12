@@ -8,10 +8,20 @@
         </a>
 
         <div class="profile-hero-content">
+          <!-- CREATIVE PROFILE PHOTO -->
           <div class="profile-avatar">
-            <span>{{ profile.icon }}</span>
+            @if (profile.profileImage) {
+              <img
+                [src]="profile.profileImage"
+                [alt]="profile.profileImageAlt || profile.name"
+                fetchpriority="high"
+              />
+            } @else {
+              <span>{{ profile.icon }}</span>
+            }
           </div>
 
+          <!-- INTRODUCTION -->
           <div class="profile-introduction">
             <div class="profile-labels">
               <span class="category-label">
@@ -44,6 +54,7 @@
         <!-- ABOUT -->
         <section class="content-section">
           <span class="section-kicker">THE STORY</span>
+
           <h2>About this creative</h2>
 
           <p class="biography">
@@ -54,6 +65,7 @@
         <!-- SPECIALTIES -->
         <section class="content-section">
           <span class="section-kicker">AREAS OF CREATIVITY</span>
+
           <h2>What they do</h2>
 
           <div class="specialties-list">
@@ -66,11 +78,103 @@
           </div>
         </section>
 
-        <!-- PORTFOLIO -->
+        <!-- ====================================== -->
+        <!-- MUSIC SHOWCASE -->
+        <!-- ====================================== -->
+
+        @if (profile.musicShowcase.length > 0) {
+          <section class="content-section music-showcase-section">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">LISTEN & DISCOVER</span>
+
+                <h2>Music showcase</h2>
+
+                <p class="music-intro">
+                  Explore the sounds, releases and musical journey of
+                  {{ profile.name }}.
+                </p>
+              </div>
+
+              <span class="portfolio-count">
+                {{ profile.musicShowcase.length }} releases
+              </span>
+            </div>
+
+            <!-- MUSIC RELEASES -->
+            <div class="music-grid">
+              @for (track of profile.musicShowcase; track track.title) {
+                <article class="music-card">
+                  <!-- COVER ARTWORK -->
+                  <div class="music-cover-wrapper">
+                    @if (track.coverImage) {
+                      <img
+                        class="music-cover"
+                        [src]="track.coverImage"
+                        [alt]="track.coverImageAlt || track.title"
+                        loading="lazy"
+                      />
+                    } @else {
+                      <div class="music-cover-fallback">
+                        <span>🎵</span>
+                        <small>MUSIC ARTWORK</small>
+                      </div>
+                    }
+
+                    <span class="music-release-badge">
+                      {{ track.releaseType }}
+                    </span>
+                  </div>
+
+                  <!-- TRACK DETAILS -->
+                  <div class="music-details">
+                    <div class="music-meta">
+                      <span>{{ track.platform }}</span>
+
+                      @if (track.releaseYear) {
+                        <span>{{ track.releaseYear }}</span>
+                      }
+                    </div>
+
+                    <h3>{{ track.title }}</h3>
+
+                    <p class="music-description">
+                      {{ track.description }}
+                    </p>
+
+                    <!-- LISTEN BUTTON -->
+                    <a
+                      class="listen-button"
+                      [href]="track.musicUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span class="listen-icon">▶</span>
+
+                      Listen on {{ track.platform }}
+
+                      <span class="listen-arrow">↗</span>
+                    </a>
+                  </div>
+                </article>
+              }
+            </div>
+
+            <p class="music-disclaimer">
+              Music links open on their respective streaming platforms.
+            </p>
+          </section>
+        }
+
+        <!-- ====================================== -->
+        <!-- CREATIVE PORTFOLIO -->
+        <!-- ====================================== -->
+
         <section class="content-section portfolio-section">
           <div class="section-heading">
             <div>
               <span class="section-kicker">A GLIMPSE OF THEIR WORK</span>
+
               <h2>Creative portfolio</h2>
             </div>
 
@@ -83,12 +187,24 @@
             @for (item of profile.portfolio; track item.title) {
               <article class="portfolio-card">
                 <div class="portfolio-visual">
-                  <span>{{ item.icon }}</span>
-                  <small>PORTFOLIO PREVIEW</small>
+                  @if (item.image) {
+                    <img
+                      [src]="item.image"
+                      [alt]="item.imageAlt || item.title"
+                      loading="lazy"
+                    />
+                  } @else {
+                    <div class="portfolio-fallback">
+                      <span>{{ item.icon }}</span>
+
+                      <small>PORTFOLIO PREVIEW</small>
+                    </div>
+                  }
                 </div>
 
                 <div class="portfolio-details">
                   <h3>{{ item.title }}</h3>
+
                   <p>{{ item.description }}</p>
                 </div>
               </article>
@@ -99,12 +215,14 @@
         <!-- ACHIEVEMENTS -->
         <section class="content-section">
           <span class="section-kicker">MILESTONES</span>
+
           <h2>Achievements & recognition</h2>
 
           <div class="achievement-list">
             @for (achievement of profile.achievements; track achievement) {
               <div class="achievement-item">
                 <span class="achievement-icon">✦</span>
+
                 <p>{{ achievement }}</p>
               </div>
             }
@@ -126,6 +244,7 @@
 
           <a routerLink="/local-creatives" class="sidebar-button">
             Discover more creatives
+
             <span>→</span>
           </a>
         </div>

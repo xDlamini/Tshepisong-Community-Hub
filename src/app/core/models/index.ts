@@ -1,3 +1,4 @@
+
 // src/app/core/models/place.model.ts
 
 export type PlaceCategory =
@@ -23,7 +24,9 @@ export interface Place {
   isFeatured?: boolean;
 }
 
+
 // src/app/core/models/business.model.ts
+
 export type BusinessCategory =
   | 'food'
   | 'beauty'
@@ -31,6 +34,8 @@ export type BusinessCategory =
   | 'childcare'
   | 'transport'
   | 'general';
+
+export type BusinessListingTier = 'standard' | 'premium';
 
 export interface Business {
   id: string;
@@ -46,21 +51,34 @@ export interface Business {
   address?: string;
   hours?: string;
   isFeatured: boolean;
+
+  // Business website
+  website?: string;
+
+  // Listing subscription tier
+  listingTier?: BusinessListingTier;
+
+  // Maximum of 5 additional product/service images
+  productImages?: string[];
 }
 
+
 // src/app/core/models/notice.model.ts
+
 export interface Notice {
   id: string;
   title: string;
   body: string;
-  date: string;        // ISO date string
+  date: string;
   dayNum: string;
   monthShort: string;
   category?: string;
   isUrgent?: boolean;
 }
 
+
 // src/app/core/models/service-category.model.ts
+
 export interface ServiceCategory {
   id: string;
   name: string;
@@ -68,7 +86,9 @@ export interface ServiceCategory {
   anchor: string;
 }
 
+
 // src/app/core/models/contact-form.model.ts
+
 export interface BusinessListingForm {
   businessName: string;
   category: string;

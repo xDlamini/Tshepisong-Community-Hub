@@ -1,83 +1,407 @@
-.page-hero,.hero-bg,.hero-pattern,.hero-circles,.hero-content,.hero-badge {
-  /* same as spotlight — inherit via global class if you prefer */
-}
+
+/* =========================================
+   PAGE HERO
+========================================= */
 
 .page-hero {
-  position: relative; min-height: 280px; display: flex;
-  align-items: flex-end; overflow: hidden; background: var(--color-primary-dark);
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--color-primary-dark);
 }
+
 .hero-bg {
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg,#0d3a1f 0%,#1a6b3a 45%,#2a5c3a 75%,#1e4a2a 100%);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #0d3a1f 0%,
+    #1a6b3a 45%,
+    #2a5c3a 75%,
+    #1e4a2a 100%
+  );
 }
+
 .hero-pattern {
-  position: absolute; inset: 0; opacity:.05;
-  background-image: repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  position: absolute;
+  inset: 0;
+  opacity: .05;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #fff 0,
+    #fff 1px,
+    transparent 0,
+    transparent 50%
+  );
   background-size: 20px 20px;
 }
+
 .hero-circles {
-  position: absolute; right:-80px; top:-80px;
-  width:380px; height:380px; border-radius:50%;
-  border:70px solid rgba(200,146,42,.07);
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 70px solid rgba(200,146,42,.07);
 }
+
 .hero-content {
-  position: relative; z-index:2; padding:2.5rem var(--space-lg);
-  color:#fff; max-width:min(600px,100%);
-  margin:0 auto 0 max(calc((100vw - 1100px) / 2),var(--space-lg));
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem var(--space-lg);
+  color: #fff;
+  max-width: min(600px, 100%);
+  margin: 0 auto 0 max(
+    calc((100vw - 1100px) / 2),
+    var(--space-lg)
+  );
 }
+
 .hero-badge {
-  display:inline-flex; align-items:center; gap:6px;
-  background:rgba(200,146,42,.2); border:1px solid rgba(200,146,42,.4);
-  color:#f5d090; font-size:11px; font-weight:600; letter-spacing:.08em;
-  text-transform:uppercase; padding:5px 14px; border-radius:var(--radius-pill);
-  margin-bottom:1rem;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(200,146,42,.2);
+  border: 1px solid rgba(200,146,42,.4);
+  color: #f5d090;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
 }
+
 .hero-content h1 {
-  font-family:var(--font-display); font-size:clamp(26px,5vw,40px);
-  color:#fff; line-height:1.15; margin-bottom:.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 40px);
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: .6rem;
 }
-.hero-content h1 em { color:#f5d090; }
-.hero-content p { font-size:15px; opacity:.82; color:#fff; }
+
+.hero-content h1 em {
+  color: #f5d090;
+}
+
+.hero-content p {
+  font-size: 15px;
+  opacity: .82;
+  color: #fff;
+  max-width: 460px;
+}
+
+/* =========================================
+   DIRECTORY HEADING
+========================================= */
+
+.directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-eyebrow {
+  display: block;
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: .4rem;
+}
+
+.directory-heading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 30px);
+  color: var(--color-ink);
+  margin-bottom: .35rem;
+}
+
+.directory-heading p {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.directory-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-light);
+  border-radius: var(--radius-lg);
+  padding: .8rem 1.3rem;
+  min-width: 85px;
+}
+
+.directory-total strong {
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.directory-total span {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
 
 .result-count {
-  font-size:13px; color:var(--color-muted); margin-top:1rem;
+  font-size: 13px;
+  color: var(--color-muted);
 }
+
+.result-count strong {
+  color: var(--color-ink);
+}
+
+.premium-legend {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+/* =========================================
+   BUSINESS GRID
+========================================= */
 
 .biz-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
-  gap:1rem; margin-top:1.25rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 270px), 1fr)
+  );
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  align-items: stretch;
 }
 
-/* List Your Business placeholder card */
+/* =========================================
+   LIST YOUR BUSINESS CARD
+========================================= */
+
 .list-biz-card {
-  border:2px dashed var(--color-border); border-radius:var(--radius-lg);
-  background:none; display:flex; flex-direction:column; align-items:center;
-  justify-content:center; text-align:center; padding:2rem 1.5rem;
-  cursor:pointer; text-decoration:none; gap:.5rem;
-  transition:border-color var(--transition-base);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  gap: .7rem;
+  min-width: 0;
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base);
 }
-.list-biz-card:hover { border-color:var(--color-primary); }
-.list-icon { font-size:32px; }
-.list-biz-card h3 { font-size:15px; font-weight:600; color:var(--color-ink); }
-.list-biz-card p  { font-size:13px; color:var(--color-muted); }
 
-/* Business of the Month spotlight */
+.list-biz-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+.list-icon {
+  font-size: 36px;
+}
+
+.list-biz-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.list-biz-card > p {
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+.listing-prices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6rem;
+  margin: .5rem 0;
+}
+
+.price-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .9rem .5rem;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.price-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.price-option strong {
+  font-size: 24px;
+  color: var(--color-primary);
+  margin-top: .3rem;
+}
+
+.price-option small {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.price-option ul {
+  text-align: left;
+  padding-left: 15px;
+  margin: .7rem 0 0;
+  font-size: 10px;
+  color: var(--color-muted);
+  line-height: 1.9;
+}
+
+.premium-price {
+  border-color: var(--color-accent);
+  background: rgba(200,146,42,.06);
+}
+
+.premium-price strong {
+  color: var(--color-accent);
+}
+
+.listing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+  margin-top: .3rem;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-state span {
+  font-size: 40px;
+}
+
+.empty-state h3 {
+  margin: .8rem 0 .4rem;
+  color: var(--color-ink);
+}
+
+.empty-state p {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   BUSINESS OF THE MONTH
+========================================= */
+
 .spotlight-band {
-  background:var(--color-light); padding:3rem var(--space-lg);
+  background: var(--color-light);
+  padding: 3rem var(--space-lg);
 }
-.spotlight-inner {
-  display:grid; grid-template-columns:1fr auto;
-  gap:2rem; align-items:center; max-width:1100px; margin:0 auto;
-}
-.spotlight-inner h2 {
-  font-family:var(--font-display); font-size:clamp(20px,3vw,28px);
-  margin-bottom:.75rem;
-}
-.spotlight-inner p { font-size:15px; line-height:1.75; max-width:520px; }
-.spotlight-credit { font-size:13px; color:var(--color-accent); font-weight:500; margin-top:.5rem; }
-.spotlight-emoji { font-size:64px; opacity:.5; }
 
-@media(max-width:600px) {
-  .spotlight-inner { grid-template-columns:1fr; }
-  .spotlight-emoji { display:none; }
+.spotlight-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.spotlight-inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 28px);
+  margin-bottom: .75rem;
+}
+
+.spotlight-inner p {
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+.spotlight-inner img {
+  width: 260px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.spotlight-credit {
+  font-size: 13px;
+  color: var(--color-accent);
+  font-weight: 500;
+  margin-top: .5rem;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .hero-content {
+    margin-left: 0;
+    padding: 2rem 1.25rem;
+  }
+
+  .directory-heading {
+    align-items: flex-start;
+  }
+
+  .directory-heading h2 {
+    font-size: 22px;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .biz-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .listing-prices {
+    gap: .5rem;
+  }
+
+  .spotlight-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-inner img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .spotlight-band {
+    padding: 2rem 1.25rem;
+  }
 }

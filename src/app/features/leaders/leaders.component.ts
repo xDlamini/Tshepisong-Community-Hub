@@ -72,6 +72,18 @@ export class LeadersComponent {
         'We dont have to look outside our neighborhood to find role models, THEY LIVE RIGHT NEXT DOOR.'
     },
     {
+      id: 'forum-chair',
+      name: 'Doctor X',
+      role: 'Community accounatbilty advocate',
+      description:
+        'Advocacy for humanity, justice and equality on service delivery entirely and holding government into account and transparency',
+      image: 'assets/images/about/dr-x.jpeg',
+      phone: '0682007531',
+      whatsapp: '0682007531',
+      quote:
+        'Learn to know your rights and fight for your rights in unity out of political parties affiliations and remember that the power to change our material conditions is in your hands through unity to change our living conditions.'
+    },
+    {
       id: 'teacher',
       name: 'Mr. K. Buthelezi',
       role: 'Teacher at Wiseman Cele High School',
@@ -95,18 +107,7 @@ export class LeadersComponent {
       quote:
         'Health is the first wealth of any community, and we must protect it together.'
     },
-    {
-      id: 'forum-chair',
-      name: 'Doctor X',
-      role: 'Community accounatbilty advocate',
-      description:
-        'Advocacy for humanity, justice and equality on service delivery entirely and holding government into account and transparency',
-      image: 'assets/images/about/dr-x.jpeg',
-      phone: '0682007531',
-      whatsapp: '0682007531',
-      quote:
-        'Learn to know your rights and fight for your rights in unity out of political parties affiliations and remember that the power to change our material conditions is in your hands through unity to change our living conditions.'
-    },
+
   ]);
 
   buildWhatsApp(number: string): string {
