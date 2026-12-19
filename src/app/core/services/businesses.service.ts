@@ -13,22 +13,6 @@ export class BusinessesService {
 
   private readonly _businesses = signal<Business[]>([
     {
-      id: 'grace-spaza',
-      name: "Zaino's Fast Food",
-      category: 'food',
-      categoryLabel: 'Food & Spaza',
-      description: 'Serving delicious, freshly prepared kotas, Dagwoods and burgers at affordable prices. Perfect for satisfying your cravings! 🍔',
-      emoji: '🍔',
-      imageUrl: 'assets/images/digital/zaina.jpg',
-      phone: '077 678 9012',
-      whatsapp: '27732345678',
-      address: 'Corner Hope & Main, Tshepisong',
-      hours: 'Mon–Sun · 06:00–21:00',
-      isFeatured: false,
-      listingTier: 'premium',
-      productImages: []
-    },
-    {
       id: 'Dough cafe',
       name: 'Dough Cafe',
       category: 'food',
@@ -49,6 +33,37 @@ export class BusinessesService {
         'assets/images/dough3.jpg',
         'assets/images/dough4.jpg'
       ]
+    },
+    {
+      id: 'grace-spaza',
+      name: "Zaino's Fast Food",
+      category: 'food',
+      categoryLabel: 'Food & Spaza',
+      description: 'Serving delicious, freshly prepared kotas, Dagwoods and burgers at affordable prices. Perfect for satisfying your cravings! 🍔',
+      emoji: '🍔',
+      imageUrl: 'assets/images/digital/zaina.jpg',
+      phone: '077 678 9012',
+      whatsapp: '27732345678',
+      address: 'Corner Hope & Main, Tshepisong',
+      hours: 'Mon–Sun · 06:00–21:00',
+      isFeatured: false,
+      listingTier: 'premium',
+      productImages: []
+    },
+    {
+      id: 'icecream',
+      name: 'Nolly Milky Kisses',
+      category: 'food',
+      categoryLabel: 'IceCream',
+      description: 'Serving delicious, refreshing ice creams to satisfy your sweet cravings. Cool down, treat yourself, and enjoy every scoop!.',
+      emoji: '🚐',
+      imageUrl: 'assets/images/Nolly.jpg',
+      phone: '076 200 1738',
+      whatsapp: '27765678901',
+      address: 'Phase 3📍, Tshepisong',
+      hours: 'Mon–Sun · 08:00–19:00',
+      isFeatured: false,
+      listingTier: 'standard'
     },
     {
       id: 'Ratabana Montesorri pre-school',
@@ -193,20 +208,6 @@ export class BusinessesService {
       phone: '077 678 9012',
       address: 'Corner Hope & Main, Tshepisong',
       hours: 'Mon–Sun · 06:00–21:00',
-      isFeatured: false,
-      listingTier: 'standard'
-    },
-    {
-      id: 'icecream',
-      name: 'Nolly Milky Kisses',
-      category: 'food',
-      categoryLabel: 'food',
-      description: 'Serving delicious, refreshing ice creams to satisfy your sweet cravings. Cool down, treat yourself, and enjoy every scoop!.',
-      emoji: '🚐',
-      imageUrl: 'assets/images/Nolly.jpg',
-      phone: '076 200 1738',
-      address: 'Phase 3📍, Tshepisong',
-      hours: 'Mon–Sun · 08:00–19:00',
       isFeatured: false,
       listingTier: 'standard'
     }

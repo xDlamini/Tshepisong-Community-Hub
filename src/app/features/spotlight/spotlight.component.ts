@@ -5,6 +5,7 @@ import { Place, PlaceCategory } from '../../core/models/index';
 import { PlaceCardComponent } from '../../shared/components/place-card/place-card.component';
 import { FilterBarComponent, FilterOption } from '../../shared/components/filter-bar/filter-bar.component';
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
+import { SPOTLIGHT_STORIES } from './data/spotlight-stories.data';
 
 @Component({
   selector: 'app-spotlight',
@@ -19,6 +20,10 @@ export class SpotlightComponent {
 
   activeFilter = signal<string>('all');
   selectedPlace = signal<Place | null>(null);
+
+  stories = SPOTLIGHT_STORIES;
+
+  featuredStories = this.stories.filter(story => story.featured);
 
   filterOptions: FilterOption[] = [
     { value: 'all', label: 'All Places' },

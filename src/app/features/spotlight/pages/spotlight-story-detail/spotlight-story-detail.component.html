@@ -1,0 +1,137 @@
+@if (story; as current) {
+  <!-- Story Hero -->
+  <section class="story-hero">
+    <div class="story-hero-image">
+      @if (current.coverImage) {
+        <img [src]="current.coverImage" [alt]="current.title" />
+      }
+    </div>
+
+    <div class="story-hero-overlay"></div>
+
+    <div class="story-hero-content">
+      <a routerLink="/spotlight" class="back-link"> ← Back to Spotlight </a>
+
+      <span class="detail-category">
+        {{ current.category }}
+      </span>
+
+      <h1>{{ current.title }}</h1>
+
+      <p>{{ current.excerpt }}</p>
+
+      <div class="story-meta">
+        <span>{{ current.location }}</span>
+        <span>·</span>
+        <span>{{ current.dateLabel }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article -->
+  <main class="story-content container">
+    <article class="story-article">
+      <div class="article-intro">
+        <span>COMMUNITY SPOTLIGHT</span>
+        <h2>The Story</h2>
+      </div>
+
+      @for (paragraph of current.content; track $index) {
+        <p class="article-paragraph">
+          {{ paragraph }}
+        </p>
+      }
+
+      <!-- Sponsors -->
+      @if (current.sponsors?.length) {
+        <div class="sponsor-section">
+          <h3>Event Sponsors</h3>
+
+          <div class="sponsor-list">
+            @for (sponsor of current.sponsors; track sponsor) {
+              <span class="sponsor-name">
+                {{ sponsor }}
+              </span>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Photo Gallery -->
+      @if (current.images.length) {
+        <section class="media-section">
+          <div class="media-heading">
+            <span>THE MOMENTS</span>
+            <h2>Photo Gallery</h2>
+            <p>Take a closer look at the event.</p>
+          </div>
+
+          <div class="photo-grid">
+            @for (photo of current.images; track photo.id) {
+              <figure class="photo-item">
+                <img [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+
+                @if (photo.caption) {
+                  <figcaption>{{ photo.caption }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Video Highlights -->
+      @if (current.videos.length) {
+        <section class="media-section">
+          <div class="media-heading">
+            <span>WATCH THE HIGHLIGHTS</span>
+            <h2>Video Highlights</h2>
+          </div>
+
+          <div class="video-grid">
+            @for (video of current.videos; track video.id) {
+              <div class="video-item">
+                <video
+                  controls
+                  preload="metadata"
+                  [poster]="video.poster || ''"
+                  playsinline
+                >
+                  <source [src]="video.src" type="video/mp4" />
+                  Your browser does not support video playback.
+                </video>
+
+                <h3>{{ video.title }}</h3>
+
+                @if (video.caption) {
+                  <p>{{ video.caption }}</p>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <div class="article-footer">
+        <p>
+          Celebrating Tshepisong, its people and the moments that bring us
+          together.
+        </p>
+
+        <a routerLink="/spotlight" class="back-to-spotlight">
+          ← Explore more Spotlight stories
+        </a>
+      </div>
+    </article>
+  </main>
+} @else {
+  <section class="story-not-found">
+    <span>🔍</span>
+    <h1>Story not found</h1>
+    <p>The story may have moved or is no longer available.</p>
+
+    <a routerLink="/spotlight" class="back-to-spotlight">
+      Return to Spotlight
+    </a>
+  </section>
+}

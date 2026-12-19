@@ -6,9 +6,10 @@
   </div>
   <div class="hero-content">
     <div class="hero-badge">Community Spotlight</div>
-    <h1>Our Spaces.<br /><em>Our Places.</em></h1>
+    <h1>Our Community.<br /><em>Our Stories.</em></h1>
     <p>
-      Everything that makes Tshepisong a great place to live, learn and grow.
+      Discover the places, people, achievements and moments that make Tshepisong
+      special.
     </p>
   </div>
 </section>
@@ -42,6 +43,66 @@
         </div>
       }
     </div>
+
+    <!-- Community Stories -->
+    <section class="community-stories">
+      <div class="stories-heading">
+        <div>
+          <span class="section-eyebrow">BEYOND OUR PLACES</span>
+          <h2>Stories That Bring Us Together</h2>
+          <p>
+            Discover the events, achievements and moments worth celebrating in
+            our community.
+          </p>
+        </div>
+      </div>
+
+      <div class="stories-grid">
+        @for (story of stories; track story.id) {
+          <article class="story-card">
+            <a
+              class="story-cover"
+              [routerLink]="['/spotlight/stories', story.slug]"
+              [attr.aria-label]="'Read ' + story.title"
+            >
+              @if (story.coverImage) {
+                <img
+                  [src]="story.coverImage"
+                  [alt]="story.title"
+                  loading="lazy"
+                />
+              } @else {
+                <div class="story-placeholder">
+                  <span>⚽</span>
+                </div>
+              }
+
+              <span class="story-category">
+                {{ story.category }}
+              </span>
+            </a>
+
+            <div class="story-card-body">
+              <span class="story-date">
+                {{ story.dateLabel }}
+              </span>
+
+              <h3>{{ story.title }}</h3>
+
+              <p>{{ story.excerpt }}</p>
+
+              <a
+                class="story-read-more"
+                [routerLink]="['/spotlight/stories', story.slug]"
+              >
+                Read the story
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
 
     <!-- Suggest a Place CTA -->
     <div class="suggest-cta">

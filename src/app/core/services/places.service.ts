@@ -7,7 +7,7 @@ export class PlacesService {
   private readonly _places = signal<Place[]>([
     {
       id: 'community-park',
-      name: 'Tshepisong Community Park',
+      name: 'Tshepisong Community Park 1 (Lovers Park)',
       category: 'park',
       description: 'Open green space with walking paths, benches and a children\'s play area. A family gathering point every weekend.',
       longDescription: 'Tshepisong Community Park is one of the most loved open spaces in the area. Featuring walking paths lined with trees, benches, a children\'s play area, and open fields perfect for community gatherings. The park hosts the monthly community clean-up day and is home to informal markets on weekends.',
@@ -56,7 +56,7 @@ export class PlacesService {
       id: 'high-school',
       name: 'Raymond Mhlaba School',
       category: 'school',
-      description: 'Grade R to Grade 7. Dedicated teachers, school feeding scheme, and a community sports field.',
+      description: 'Grade 8 to Grade 12. Dedicated teachers, school feeding scheme, and a community sports field.',
       longDescription: 'One of the cornerstone institutions of Tshepisong. The school offers Grade 8 through Grade 12 education with a dedicated teaching staff. The school feeding scheme ensures learners are nourished, and the sports field is shared with the community on weekends.',
       imageUrl: './assets/images/raymond.png',
       hours: 'Mon–Fri · 07:30–14:00',
@@ -141,7 +141,7 @@ export class PlacesService {
     },
     {
       id: 'riverside-park',
-      name: 'Tshepisong parkk3',
+      name: 'Tshepisong parkk5',
       category: 'park',
       description: 'Open field with braai facilities and seating. Popular for family gatherings and community events on public holidays.',
       imageUrl: 'assets/images/digital/sidepark.jpg',
@@ -150,7 +150,7 @@ export class PlacesService {
     },
     {
       id: 'riverside-park',
-      name: 'Tshepisong park3',
+      name: 'Tshepisong park4',
       category: 'park',
       description: 'Open field with braai facilities and seating. Popular for family gatherings and community events on public holidays.',
       imageUrl: 'assets/images/digital/park4.jpg',

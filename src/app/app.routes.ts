@@ -59,7 +59,8 @@ export const routes: Routes = [
   },
   {
     path: 'leaders',
-    component: LeadersComponent
+    component: LeadersComponent,
+    title: 'Community Leaders | Tshepisong Community Hub',
   },
   {
     path: 'careers',
@@ -67,6 +68,13 @@ export const routes: Routes = [
       import('./features/youth/sections/careers/careers.component')
         .then(m => m.CareersComponent),
     title: 'Careers & Opportunities | Tshepisong Community Hub',
+  },
+
+  // Backwards compatibility for older Opportunities links
+  {
+    path: 'opportunities',
+    redirectTo: 'careers',
+    pathMatch: 'full',
   },
 
   {
@@ -86,8 +94,17 @@ export const routes: Routes = [
 
   {
     path: 'service-tracker',
-    component: ServiceTrackerPageComponent
+    component: ServiceTrackerPageComponent,
+    title: 'Service Tracker | Tshepisong Community Hub',
   },
+  {
+    path: 'spotlight/stories/:slug',
+    loadComponent: () =>
+      import('./features/spotlight/pages/spotlight-story-detail/spotlight-story-detail.component')
+        .then(m => m.SpotlightStoryDetailComponent),
+    title: 'Community Story | Tshepisong Community Hub'
+  },
+
   {
     path: '**',
     redirectTo: '',
